@@ -30,22 +30,22 @@
 
 
 ### 📚 GREP in a Nutshell
-> The first section contains a small clickable tutorial. It can very well be used as a reference table for **Grep** and **Extended Regex**, because it provides the information in a very compact and structured way. The second section provides the **Bash examples script**, which was used to run the examples show in the last subsection of the tutorial.  
+> The first **section A)** contains The Grep Tutorial, a small clickable tutorial, which can very well be used as a reference table for Grep and Extended Regex, because it provides the information in a very compact and structured way. The second **section B)** provides the Bash Examples Script, which was used to run the examples show in the last subsection of the tutorial.  
 >
 > ### A) The Tutorial
->
-> This tutorial contains three subsections. First, a Grep options list. Second, the Extended Regex rule set. And third, good examples with focus to Grep and its options rather than the Regex patterns.   
 >
 > <details>
 > <summary>📖  please click here to open the tutorial </summary>
 > 📚
 >
-> #### A.I) GREP explained in a Nutshell
+> This tutorial contains three subsections. First, **A.I) Grep explained in a Nutshell**, covering the Grep options list. Second, **A.II) Extended Regex Rules in a Nutshell**, containing the full Extended Regex rule set. And third, **A.III) Grep and Extended Regex Examples**, which contains very good examples, with main focus given to Grep and its options rather than the Regex patterns. If you are also interested in examples covering Regex Patterns, you might also want to visit my tutorial [Learning Grep from Example][906]    
+>
+> #### A.I) Grep explained in a Nutshell
 > <details>
 > <summary>📖  please open the grep nutshell... </summary>
 > 📚
 >
-> #### A.I.1) INTERNAL HELP
+> #### A.I.1) Internal help
 > <details>
 > <summary>📖  relevant man pages... </summary>
 > 📚
@@ -56,7 +56,7 @@
 > 📚
 > </details>
 > 
-> #### A.I.2) SYNOPSIS, HOW TO USE GREP
+> #### A.I.2) Synopsis, how to use Grep
 > <details>
 > <summary>📖  grep syntax... </summary>
 > 📚
@@ -68,20 +68,20 @@
 > 📚
 > </details>
 > 
-> #### A.I.3) USE, AREA OF APPLICATION
+> #### A.I.3) Use, area of application
 > <details>
-> <summary>📖  what is grep used for... </summary>
+> <summary>📖  what grep is used for... </summary>
 > 📚
 >
 > **Synopsis in words:** Grep searches for PATTERN in FILE.  
-> **Two important options:** It either prints the matching lines, which is the default, or with OPTION `-o`, it only prints the matching part. This is the part the option `--colors` highlights.  
-> **Placeholders:** Both PATTERN and FILE are placeholders for one or many patterns or file.  
-> **Special Files** FILE “-” stands for standard input, and FILE "" stands for working directory. The working directory is what `$ pwd` prints out.  
+> **Placeholders:** Both PATTERN and FILE are placeholders for one or many patterns or files.  
+> **Two important options:** Grep either prints the matching lines, which is the default, or with OPTION `-o`, it only prints the matching part of those lines. This is the same part the option `--colors` highlights.  
+> **Special Files** FILE `-` stands for standard input, and FILE `*` stands either for working directory, or with opion `-r` also for its subdirectories. The working directory is what `$ pwd` prints out.  
 >
 > 📚
 > </details>
 > 
-> #### A.I.4) OPTION for: REGEX Interpreter
+> #### A.I.4) Options for: Regex Interpreter
 > <details>
 > <summary>📖  choose the pattern interpreter wisely... </summary>
 > 📚  
@@ -95,42 +95,39 @@
 > 📚
 > </details>
 >
-> #### A.I.5) OPTIONS for: REGEX input from SCRIPT(S) or PATTERN(S)
+> #### A.I.5) Options for: Regex input from Script(s) or Pattern(s)
 > <details>
 > <summary>📖  if you have pattern files or several patterns...  </summary>
 > 📚
 >
 > Option | Purpose 
 > :--------| :--------
-> `-E` | if PATTERN is an Extended Regex.  
 > `-e` PATTERN | use it, when PATTERN begins with “-”.  
 > `-f` SCRIPT | get PATTERNS one per line from SCRIPT.  
 > 📚
 > </details>
 >
-> #### A.I.6) OPTION for: PATTERN
+> #### A.I.6) Options for: Pattern
 > <details>
 > <summary>📖  ignore case, invert match, matching whole word or line... </summary>
 > 📚
 >
 > Option | Purpose 
 > :--------| :--------
-> `-E` | if PATTERN is an Extended Regex.  
-> `-i` | ignore case distinctions [a-z] and [A-Z] is identical.  
+> `-i` | ignore case distinctions, i.e. [a-z] and [A-Z] are identical.  
 > `-v` | invert match, i.e. select non-matching lines.  
-> `-w` | select whole-word matching lines. Equivalent to: \bWORD\b and matches only WORD, whereas [^a-zA-Z0-9_]WORD[^a-zA-Z0-9_] also matches the symbols left and right of WORD, e.g. `-WORD!`  
-> -x | select whole-line matching lines. Equivalent to:  ^(PATTERN)$  
+> `-w` | select whole-word matching lines. Equivalent to: \bWORD\b, which also matches only WORD, whereas [^a-zA-Z0-9_]WORD[^a-zA-Z0-9_] matches the symbols left and right of WORD as well. E.g. `-WORD!`  
+> -x | select whole-line matching lines. Equivalent to: ^(PATTERN)$  
 > 📚
 > </details>
 >
-> #### A.I.7) OPTION for: FILE- and  DIRECTORY INPUT
+> #### A.I.7) Options for: File- and  Directory input
 > <details>
 > <summary>📖  ignore case, invert match, matching whole word or line... </summary>
 > 📚
 >
 > Option | Purpose 
 > :--------| :--------
-> `-E` | if PATTERN is an Extended Regex.  
 > `-L` | print all filenames without match.  
 > `-l` | print all filenames with match.  
 > `--include=GLOB` | search files in GLOB.  
@@ -142,19 +139,18 @@
 > 📚
 > </details>
 >
-> #### A.I.8) OPTIONS for: OUTPUT
+> #### A.I.8) Options for: Output
 > <details>
 > <summary>📖  how do you want the results presented... </summary>
 > 📚
 >
 > Option | Purpose 
 > :--------| :--------
-> `-E` | if PATTERN is an Extended Regex.  
 > `-c` | print number of matching lines (or with -v non-matching lines).  
 > `--color` | highlight matching parts.  
 > `-o` | only print matching parts.  
-> `-H` | FILE is one file: also print the file name.  
-> `-h` | FILE are at least two files: print no file names  
+> `-H` | FILE is one file: then also print the file name.  
+> `-h` | FILE are at least two files: then print no file names  
 > `-n` | also print line numbers of match in FILE.  
 > `-A` NUM | print NUM lines of trailing context after matching lines.  
 > `-B` NUM | print NUM lines of leading context before matching lines.  
@@ -170,9 +166,9 @@
 > <summary>📖  please open the extended regex nutshell </summary>
 > 📚
 >
-> #### A.II.1) Escape rules
+> #### A.II.1) Regex operators and escape rules
 > <details>
-> <summary>📖  relevant man pages... </summary>
+> <summary>📖  literal vs. special meaning... </summary>
 > 📚
 >
 > Regex | Purpose 
@@ -186,19 +182,19 @@
 > 📚
 > </details>
 > 
-> #### A.II.2) REGEX IS GREEDY
+> #### A.II.2) Regex is greedy
 > <details>
-> <summary>📖  relevant man pages... </summary>
+> <summary>📖  what does that even mean...? </summary>
 > 📚
 >
-> Greedy means, it matches the longest possible string  
+> Greedy means, Regex always matches the longest possible string  
 >
 > 📚
 > </details>
 > 
 > #### A.II.3) Character Classes and Bracket Expressions
 > <details>
-> <summary>📖  relevant man pages... </summary>
+> <summary>📖  the square bracket... </summary>
 > 📚
 >
 > Most special- or meta-characters lose their special meaning inside bracket expressions.  
@@ -226,7 +222,7 @@
 > 
 > #### A.II.4) Anchoring
 > <details>
-> <summary>📖  relevant man pages... </summary>
+> <summary>📖  the opterators ^ and $... </summary>
 > 📚
 >
 > Regex | Purpose 
@@ -237,9 +233,9 @@
 > 📚
 > </details>
 > 
-> #### A.II.5) The Backslash Character and Special Expressions
+> #### A.II.5) Special Expressions for Whole Words
 > <details>
-> <summary>📖  relevant man pages... </summary>
+> <summary>📖  operators to find words... </summary>
 > 📚
 >
 > Regex | Purpose 
@@ -255,7 +251,7 @@
 > 
 > #### A.II.6) Back References and Subexpressions/Groups
 > <details>
-> <summary>📖  relevant man pages... </summary>
+> <summary>📖  Groups () can be referenced... </summary>
 > 📚
 >
 > Regex | Purpose 
@@ -266,9 +262,9 @@
 > 📚
 > </details>
 > 
-> #### A.II.7) Repetition: 
+> #### A.II.7) Repetition 
 > <details>
-> <summary>📖  relevant man pages... </summary>
+> <summary>📖  how many times... </summary>
 > 📚
 >
 > Regex | Purpose 
@@ -286,7 +282,7 @@
 > 
 > #### A.II.8) Concatenation
 > <details>
-> <summary>📖  relevant man pages... </summary>
+> <summary>📖  first pattern1 then pattern2... </summary>
 > 📚
 >
 > Regex | Purpose 
@@ -297,18 +293,18 @@
 > 
 > #### A.II.9) Alternation
 > <details>
-> <summary>📖  relevant man pages... </summary>
+> <summary>📖  logical OR... </summary>
 > 📚
 >
 > Regex | Purpose 
 > :--------| :--------
-> `(PATTERN1 | PATTERN2) -> STRING = PATTERN1->STRING \| PATTERN2->STRING` |matches  any string matching either alternate expression.  
+> `(PATTERN1 \| PATTERN2) -> STRING = PATTERN1->STRING \| PATTERN2->STRING` |matches  any string matching either alternate expression.  
 > 📚
 > </details>
 > 
 > #### A.II.10) Precedence
 > <details>
-> <summary>📖  relevant man pages... </summary>
+> <summary>📖  which rules have more weight... </summary>
 > 📚
 >
 > **Rule:** Repetition before concatenation before alternation.  
@@ -317,9 +313,9 @@
 > 📚
 > </details>
 > 
-> #### A.II.11) PERL REGEX 
+> #### A.II.11) PERL Regex 
 > <details>
-> <summary>📖  relevant man pages... </summary>
+> <summary>📖  not -E but -P option flag... </summary>
 > 📚
 > 
 > Regex | Purpose 
@@ -336,96 +332,100 @@
 > 📚
 > </details>
 >
-> #### A.III) GREP and Expanded Regex Examples
+> #### A.III) Grep and Extended Regex Examples
 >
 > <details>
 > <summary>📖  please open the regex example nutshell </summary>
 > 📚
-> 
-> Finds all lines that contain ‘lara’ or ‘peter’.  
->      grep -E 'lara | peter' ./foo/bar
 >
-> Find all lines that contain both ‘lara’ and ‘peter’.  
->      grep -E 'lara' ./foo/bar | grep 'peter'
+> filename | content
+> :----------| :-----------
+> foo/car.txt | ```1.) tesla some text\n 2.) fiat 500 some text\n 3.) tesla some text fiat 500\n 4.)some cool text\n 5.) some cool text\n 6.) tesla some text fiat 500\n```  
+> foo/dar.txt | ```1.) spanish some text\n 2.) dar some text\n 3.) spanish some text give\n 4.) some cool text\n 5.) some cool text\n 6.) spanish some text give\n```   
+> foo/bar/ear.txt |  ```1.) hear some text\n 2.) tear some text\n 3.) hear some text tear\n 4.) some cool text\n 5.) some cool text\n 6.) hear some text tear\n```  
 >
-> Search in both standard input and in files.  
->     cat ./foo/bar/a.txt | grep -E 'cool' - /tmp/b.txt
+> **Ex.1)** Find all lines in file `./foo/dar.txt` that contain ‘spanish’ or ‘give’.  
+>      $ grep -E 'spanish | give' ./foo/dar.txt  
 >
-> match across lines?
-> - transform the input before giving it to ‘grep’
-> - turn to ‘awk’, ‘sed’, ‘perl’, or many other utilities that are designed to operate across lines.
-> - use options -z to match newlines in the input, and -q to suppress output
->      printf 'foo\nbar\n' | grep -E -z -q 'foo[[:space:]]\+bar'
+> **Ex.2)** Find all lines that contain both ‘spanish’ and ‘give’.  
+>      $ grep -E 'spanish' ./foo/dar.txt | grep 'give'  
 >
-> lists all md files in the current directory whose contents mention ‘qoolixiloop’.
->      grep -E -l 'qoolixiloop' *.md
+> **Ex.3)** Search in both standard input and in files.  
+>      $ cat ./foo/car.txt | grep -E 'cool' - ./foo/dar.txt  
 >
-> searches for ‘cool’ in all files under directory /home/foo/bar 
->      grep -E -r 'cool' /home/foo/bar
+> **Ex.4)** Match across lines  
+> a) transform the input before giving it to ‘grep’  
+> b) turn to ‘awk’, ‘sed’, ‘perl’, or many other utilities that are designed to operate across lines.  
+> c) use options `-z` to match newlines in the input.  
+>      printf 'text\nsome' | grep -E -z 'text[[:space:]]\+some'  
 >
-> the following command searches only md files. -print0 prints fullnames with newline. -0 option means that input items are terminated by newline. -r option says that standard input only should be processed if it contains any non blanks
->      find /home/foo/bar -name '*.md' -print0 | xargs -0r grep -E -H 'cool'
+> **Ex.5)** Lists all `txt` files in the current directory whose contents mention ‘cool’.  
+>      grep -E -l 'cool' *.txt
 >
-> This differs from the command which merely looks for ‘cool’ in all files in the current directory whose names end in ‘.md’.  
->      grep -E -H 'cool' *.md
+> **Ex.6)** Search for ‘cool’ in all files under directory ./foo  
+>      grep -E -r 'cool' ./foo
 >
-> The ‘find ...’ command line
-> above is more similar to the command:
->      grep -E -rH --include='*.md' 'cool' /home/foo/bar
+> **Ex.7)** The following command searches only `txt` files. `-print0` prints fullnames with newline. `-0` option means, that input items are terminated by newline. `-r` option says, that standard input only should be processed, if it contains any non blanks.  
+>      find ./foo -name '*.txt' -print0 | xargs -0r grep -E -H 'cool'
 >
-> searches for all lines matching ‘--co op--’.  Without ‘-e’,
-> ‘grep’ would attempt to parse ‘--co op--’ as a list of options.
->      grep -E -e '--co op--' *
+> **Ex.8)**  differs from the command below, which merely looks for ‘cool’ in all files in the current directory, whose names end in ‘.txt’.  
+>      grep -E -H 'cool' *.txt  
 >
-> searches only for instances of ‘pool’ that are entire words; it
-> does not match ‘swimmingpool’. 
->      grep -E -w 'pool' *
+> **Ex.9)** The ‘find ...’ command line above is more similar to the command:  
+>      grep -E -rH --include='*.md' 'cool' /home/foo/bar  
 >
-> For more control, use ‘\<’ and ‘\>’ to
+> **Ex.10)** searches for all lines matching ‘--co op--’.  Without ‘-e’,
+> ‘grep’ would attempt to parse ‘--co op--’ as a list of options.  
+>      grep -E -e '--co op--' *  
+>
+> **Ex.11)** searches only for instances of ‘pool’ that are entire words; it
+> does not match ‘swimmingpool’.  
+>      grep -E -w 'pool' *  
+>
+> **Ex.12)** For more control, use ‘\<’ and ‘\>’ to
 > match the start and end of words.  For example:
 > searches only for words ending in ‘pool’, so it matches the word
-> ‘swimmingpool’.
->      grep -E 'pool\>' *
+> ‘swimmingpool’.  
+>      grep -E 'pool\>' *  
 >
-> prints two lines of context around each matching line.
->      grep -E -C 2 'cool' *
+> **Ex.13)** prints two lines of context around each matching line.
+>      grep -E -C 2 'cool' *  
 >
-> print the name of the file?
->      grep -E -H 'cool' /home/foo/bar
->      grep -E 'cool' /home/foo/bar /dev/null
+> **Ex.14)** print the name of the file?
+>      grep -E -H 'cool' /home/foo/bar  
+>      grep -E 'cool' /home/foo/bar /dev/null  
 >
-> do not print the ‘ps’ output line for ‘grep’.  
->      ps -ef | grep -E '[c]ron'
+> **Ex.15)** do not print the ‘ps’ output line for ‘grep’.  
+>      ps -ef | grep -E '[c]ron'  
 >
-> express palindromes by using back-references. a palindrome
+> **Ex.16)** express palindromes by using back-references. a palindrome
 > of 5 characters, that matches the word “radar” or “civic.”
->     grep -E  -w -e '(.)(.).\2\1' file
+>     grep -E  -w -e '(.)(.).\2\1' file  
 >
-> This gives no output. The second alternate in this example can only match if the first alternate has matched.
->      echo 'ba' | grep -E '(a)\1|b\1'
+> **Ex.17)** This gives no output. The second alternate in this example can only match if the first alternate has matched.
+>      echo 'ba' | grep -E '(a)\1|b\1'  
 >
-> lists the names of all files containing one or more
-> lines that do not match.
->      grep -E -lv 'cool' /home/foo/bar
+> **Ex.18)** lists the names of all files containing one or more
+> lines that do not match.  
+>      grep -E -lv 'cool' /home/foo/bar  
 >
-> To list the names of all files that
-> contain no matching lines, use the ‘-L’ option.
->      grep -E -Lv 'cool' /home/foo/bar 
+> **Ex.19)** To list the names of all files that contain no matching lines, use the ‘-L’ option.  
+>      grep -E -Lv 'cool' /home/foo/bar   
 >
-> match every input line
->      grep -E '' 
->      grep -E ‘^’ 
->      grep -E ‘$’ 
->      grep -E ‘.*’
+> **Ex.20)** match every input line  
+>      grep -E ''   
+>      grep -E ‘^’   
+>      grep -E ‘$’   
+>      grep -E ‘.*’  
 >
-> match empty lines
+> **Ex.21)** match empty lines  
 >     grep -E ‘^$’.  
 >
-> To match blank lines
->     grep -E ‘^[[:blank:]]*$’.  
+> **Ex.22)** To match blank lines  
+>     grep -E ‘^[[:blank:]]*$’`  
 >
-> To match no lines
->     grep -E -f /dev/null.
+> **Ex.23)** To match no lines  
+>     `grep -E -f /dev/null`  
 >
 > All right, that's it, congratulation! That went really well. We already reached the end of one of the most concise free tutorials about GREP command line utility, that can be found on the internet. After a short break, you probably also want to have a look at the [link section][52] below or even visit one of my other repositories. You can find all the links on the [Home page][902] of this Wiki repository. If you would like to make a donation you can go to the [About Me][53] section or click the Donate Paypal-button. 
 >
@@ -437,7 +437,7 @@
 > 📚
 > </details>
 > 
-> ### B) The GREP test scripts in text form
+> ### B) The Grep Examples Scripts
 >
 > <details>
 > <summary>📖  C) show me both scripts in text form </summary>
@@ -465,7 +465,7 @@ this repository.
 > [Linux Wiki: SED in explained in a nutshell][903]  
 > [Linux Wiki: Learning SED from example][904]  
 > [Linux Wiki: GREP explained in a nutshell][905]  
-> [Linux Wiki: Learning GREP from example][906]  
+> [Linux Wiki: Learning Grep from example][906]  
 > [Linux Wiki: CUT explained in a nutshell ][907]  
 >
 > 🌎 
