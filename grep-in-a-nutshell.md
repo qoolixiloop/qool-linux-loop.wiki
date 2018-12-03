@@ -127,6 +127,147 @@
 > <summary>📖  please open the nutshell </summary>
 > 📚
 >
+> ##### Escape rules
+> <details>
+> <summary>📖  relevant man pages... </summary>
+> 📚
+> `a-z, A-Z, 0-9`: have literal meaning unescaped
+> `\a-\z, \A-\Z` : some have special meaning escaped
+> \specialCharacters: `^.[$()|*+?{\` have literal meaning escaped
+> specialCharacters: `^.[$()|*+?{\` have special meaning unescaped but not in [ ]
+> Regex\: backslash at the and is ILLEGAL
+> `.` period matches any single character.
+>
+> 📚
+> </details>
+> 
+> ##### REGEX IS GREEDY
+> <details>
+> <summary>📖  relevant man pages... </summary>
+> 📚
+> matches the longest string  
+>
+> 📚
+> </details>
+> 
+> ##### Character Classes and Bracket Expressions
+> <details>
+> <summary>📖  relevant man pages... </summary>
+> 📚
+> Most special- or meta-characters lose their special meaning inside bracket expressions.  
+> `[]   ]`  place literal `]` first  
+> `[  ^ ]`  place literal `^` not first  
+> `[   -]`  place literal `-` last.
+> `[list]` bracket expression matches  any  single character of list  
+> `[^list]` matches any character not in the list.
+> `[a-c]` range expression equal to [abc] or [aBbCc] if env var LC_ALL not set to C.
+> `[:alnum:]` =  `[:alpha:] | [:digit:] = [a-zA-Z0-9]` 
+> `[:lower:]` = `[a-z]`
+> `[:upper:]` = `[A-Z]`
+> `[:space:]` = white spaces: `\f(form feed), \n (NL), \r (CR), \t (Tab), \v (vert Tab)`
+> `[:punct:]` = `[^a-zA-Z0-9 ]` 
+> `[:cntrl:]` = control character
+> `[:graph:]` = any printable character, not ' '
+> `[:print:]` = any printable character, and ' '
+> `[:xdigit:]` = hex: `[0-9a-fA-F]` 
+> `[.collating element.]` e.g. `[[.ch.]]*c` matches the first 5 chars of "chchcc".
+>
+> 📚
+> </details>
+> 
+> ##### Anchoring
+> <details>
+> <summary>📖  relevant man pages... </summary>
+> 📚
+> `^` beginning of line
+> `$` end of line
+> `^$` empty line
+>
+> 📚
+> </details>
+> 
+> ##### The Backslash Character and Special Expressions
+> <details>
+> <summary>📖  relevant man pages... </summary>
+> 📚
+> `\<` empty string at beginning of word  
+> `\>` empty string at end of word
+> `\b` empty string at edge of word
+> `\B` matches the empty string not at edge of word.
+> `\w` = [_[:alnum:]] 
+> `\W` = [^_[:alnum:]].
+>
+> 📚
+> </details>
+> 
+> ##### Back References and Subexpressions/Groups
+> <details>
+> <summary>📖  relevant man pages... </summary>
+> 📚
+> `()` capturing group
+> `\n` backreference to the nth parenthesized subexpression, n is asingle  digit.
+> `+r(\w)g\1x` matches regex
+>
+> 📚
+> </details>
+> 
+> ##### Repetition: 
+> <details>
+> <summary>📖  relevant man pages... </summary>
+> 📚
+> Preceeding Regex is repeated
+> `?`      0 or 1
+> `*`      0 or more
+> `+`      1 or more
+> `{n}`    n
+> `{n,}`   n or more
+> `{,m}`   0 to m
+> `{n,m}`  between n and m
+>
+> 📚
+> </details>
+> 
+> ##### Concatenation
+> <details>
+> <summary>📖  relevant man pages... </summary>
+> 📚
+> `REGEX1 REGEX2 ...`  matches a match for the first, followed by a match for the second, and so on.
+>
+> 📚
+> </details>
+> 
+> ##### Alternation
+> <details>
+> <summary>📖  relevant man pages... </summary>
+> 📚
+> `(REGEX1 | REGEX2) -> STRING = REGEX1->STRING | REGEX2->STRING` matches  any string matching either alternate expression.
+>
+> 📚
+> </details>
+> 
+> ##### Precedence
+> <details>
+> <summary>📖  relevant man pages... </summary>
+> 📚
+> Repetition before concatenation before alternation.  
+> A whole expression may be enclosed in parentheses to override these precedence rules and form a subexpression.
+>
+> 📚
+> </details>
+> 
+> ##### PERL REGEX 
+> <details>
+> <summary>📖  relevant man pages... </summary>
+> 📚
+> `\d` = [0-9]
+> `\Q literal \E` to escape special characters 
+> `(?=…)` Positive lookahead; (?=\d{10})\d{5} 01234 in 0123456789
+> `(?<=…)` Positive lookbehind; (?<=\d)cat cat in 7cat
+> `(?!…)` Negative lookahead; (?!theatre)the\w+ theme
+> `(?<!…)` Negative lookbehind; \w{3}(?<!mon)ster finster
+>
+> 📚
+> </details>
 >
 > 📚
 > </details>
