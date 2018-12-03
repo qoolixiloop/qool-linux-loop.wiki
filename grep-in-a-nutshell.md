@@ -103,6 +103,21 @@
 > 📚
 > </details>
 >
+> ##### OPTION for: FILE, DIRECTORY INPUT
+> <details>
+> <summary>📖  ignore case, invert match, matching whole word or line... </summary>
+> 📚
+> `-L` print all filenames without match
+> `-l` print all filenames with match
+> `--include=GLOB` search files in GLOB
+> `--exclude=GLOB` skip file with name suffix in GLOB
+> `--exclude-from=FILE` skip files in FILE
+> `--exclude-dir=GLOB` skip directory with name suffix in GLOB.
+> `-r` read and process all files in directory recursively.
+> `-R` same as `-r` but following all symbolic links.
+> 📚
+> </details>
+>
 > ##### OPTIONS for: OUTPUT
 > <details>
 > <summary>📖  how do you want the results presented... </summary>
@@ -278,9 +293,90 @@
 > <summary>📖  show me the framework functions </summary>
 > 📚
 > 
+> finds all lines that contain ‘lara’ or ‘peter’.
+>      grep -E 'lara | peter' /home/foo/bar
 >
+> finds all lines that contain both ‘lara’ and ‘peter’.
+>      grep -E 'lara' /home/foo/bar | grep 'peter'
 >
+> search in both standard input and in files?
+>     cat /home/foo/bar/a.txt | grep -E 'cool' - /tmp/b.txt
 >
+> match across lines?
+> - transform the input before giving it to ‘grep’
+> - turn to ‘awk’, ‘sed’, ‘perl’, or many other utilities that are designed to operate across lines.
+> - use options -z to match newlines in the input, and -q to suppress output
+>      printf 'foo\nbar\n' | grep -E -z -q 'foo[[:space:]]\+bar'
+>
+> lists all md files in the current directory whose contents mention ‘qoolixiloop’.
+>      grep -E -l 'qoolixiloop' *.md
+>
+> searches for ‘cool’ in all files under directory /home/foo/bar 
+>      grep -E -r 'cool' /home/foo/bar
+>
+> the following command searches only md files. -print0 prints fullnames with newline. -0 option means that input items are terminated by newline. -r option says that standard input only should be processed if it contains any non blanks
+>      find /home/foo/bar -name '*.md' -print0 | xargs -0r grep -E -H 'cool'
+>
+> This differs from the command which merely looks for ‘cool’ in all files in the current directory whose names end in ‘.md’.  
+>      grep -E -H 'cool' *.md
+>
+> The ‘find ...’ command line
+> above is more similar to the command:
+>      grep -E -rH --include='*.md' 'cool' /home/foo/bar
+>
+> searches for all lines matching ‘--co op--’.  Without ‘-e’,
+> ‘grep’ would attempt to parse ‘--co op--’ as a list of options.
+>      grep -E -e '--co op--' *
+>
+> searches only for instances of ‘pool’ that are entire words; it
+> does not match ‘swimmingpool’. 
+>      grep -E -w 'pool' *
+>
+> For more control, use ‘\<’ and ‘\>’ to
+> match the start and end of words.  For example:
+> searches only for words ending in ‘pool’, so it matches the word
+> ‘swimmingpool’.
+>      grep -E 'pool\>' *
+>
+> prints two lines of context around each matching line.
+>      grep -E -C 2 'cool' *
+>
+> print the name of the file?
+>      grep -E -H 'cool' /home/foo/bar
+>      grep -E 'cool' /home/foo/bar /dev/null
+>
+> do not print the ‘ps’ output line for ‘grep’.  
+>      ps -ef | grep -E '[c]ron'
+>
+> express palindromes by using back-references. a palindrome
+> of 5 characters, that matches the word “radar” or “civic.”
+>     grep -E  -w -e '(.)(.).\2\1' file
+>
+> This gives no output. The second alternate in this example can only match if the first alternate has matched.
+>      echo 'ba' | grep -E '(a)\1|b\1'
+>
+> lists the names of all files containing one or more
+> lines that do not match.
+>      grep -E -lv 'cool' /home/foo/bar
+>
+> To list the names of all files that
+> contain no matching lines, use the ‘-L’ option.
+>      grep -E -Lv 'cool' /home/foo/bar 
+>
+> match every input line
+>      grep -E '' 
+>      grep -E ‘^’ 
+>      grep -E ‘$’ 
+>      grep -E ‘.*’
+>
+> match empty lines
+>     grep -E ‘^$’.  
+>
+> To match blank lines
+>     grep -E ‘^[[:blank:]]*$’.  
+>
+> To match no lines
+>     grep -E -f /dev/null.
 >
 > All right, that's it, congratulation! That went really well. We already reached the end of one of the most concise free tutorials about GREP command line utility, that can be found on the internet. After a short break, you probably also want to have a look at the [link section][52] below or even visit one of my other repositories. You can find all the links on the [Home page][902] of this Wiki repository. If you would like to make a donation you can go to the [About Me][53] section or click the Donate Paypal-button. 
 >
