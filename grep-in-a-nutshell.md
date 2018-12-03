@@ -9,20 +9,20 @@
 
 
 ### ⏳ TL;DR 
-> Usually, GREP is only one of many command line utilities Linux professionals use. Especially, if only used from time to time, switching to it again is easy, if one either has an eidetic memory or a good **GREP Tutorial** at one's fingertips. For all those not like BBT's Sheldon Cooper, this Wiki page might be a real game changer.  
+> Usually, Grep is only one of many command line utilities Linux professionals use. Especially, if only used from time to time, switching to it again is easy, if one either has an eidetic memory or a good **Grep Tutorial** at one's fingertips. For all those not like BBT's Sheldon Cooper, this Wiki page might be a real game changer.  
 >
 > <details>
 > <summary> 📖  show more about the content of this site </summary>
 > ⏳
 >
 > #### Word of advice
-> There are several different so called flavours of Regex available. This means the same `pattern` can be interpreted differently, depending on which REGEX interpreter is used. My advice is to always use GREP with either the `-E` or the `-P` option. These two option flags interprete the given `pattern` as either **EXTENDED REGEX** or **PERL REGEX**, respectively.  
+> There are several different so called flavours of Regex available. This means the same `pattern` can be interpreted differently, depending on which Regex interpreter is used. My advice is to always use Grep with either the `-E` or the `-P` option. These two option flags ensure, that the given `pattern` is interpreted as either **Extended Regex** or **Perl Regex**, respectively.  
 >
-> There are also several other Unix command line utilities and languages available to do the same tasks, but with a broader range of use cases. GREP can apply patterns only to exactly one line. In case more complicated search patterns are needed, **AWK**, **SED**, **Perl** or **Python** could be an option, in which one can define `patterns` for blocks of lines.  
+> There are also several other Unix command line utilities and languages available to do the same tasks, but with a broader range of use cases. Usually, Grep can apply patterns only to exactly one line, even though with the -z option flag, there is a way around that. In case more complicated search patterns are needed, **AWK**, **SED**, **Perl** or **Python** could be an option, in which one can define `patterns` for blocks of lines.  
 >
-> In case the **encoding** of input or output has to be changed, GREP needs help from Unix utilities like **ICONV** or **ENCA**. At this point, I normally switch to PYTHON, but I am sure, the Unix tools are also perfectly fine.  
+> In case the **encoding** of input or output has to be changed, Grep needs help from Unix utilities like **iconv** or **enca**. At this point, I normally switch to PYTHON, but I am sure, the Unix tools are also perfectly fine.  
 >
-> The next section [GREP in a Nutshell][51] gives a very concise overview about GREP options and EXTENDED REGEX rules as well as some examples.  
+> The next section [GREP in a Nutshell][51] gives a very concise overview about GREP options and Extended Regex rules as well as some examples.  
 >
 > ⏳
 >
@@ -30,107 +30,135 @@
 
 
 ### 📚 GREP in a Nutshell
-> The first section contains a small clickable tutorial. It can very well be used as a reference table for **GREP** and **EXTENDED REGEX**, because it provides the information in a very compact and structured way. The second section provides the **BASH examples script**, which was used to run the examples show in the last subsection of the tutorial.  
+> The first section contains a small clickable tutorial. It can very well be used as a reference table for **Grep** and **Extended Regex**, because it provides the information in a very compact and structured way. The second section provides the **Bash examples script**, which was used to run the examples show in the last subsection of the tutorial.  
 >
 > ### A) The Tutorial
-> The tutorial contains three subsections. First, a GREP options list. Second, the EXTENDED REGEX rule set. And third, some examples.  
+>
+> This tutorial contains three subsections. First, a Grep options list. Second, the Extended Regex rule set. And third, good examples with focus to Grep and its options rather than the Regex patterns.   
+>
 > <details>
 > <summary>📖  please click here to open the tutorial </summary>
 > 📚
 >
 > #### A.I) GREP explained in a Nutshell
 > <details>
-> <summary>📖  please open the nutshell... </summary>
+> <summary>📖  please open the grep nutshell... </summary>
 > 📚
 >
-> ##### INTERNAL HELP
+> #### A.I.1) INTERNAL HELP
 > <details>
 > <summary>📖  relevant man pages... </summary>
 > 📚
-> $ man grep
-> $ man 7 regex
+>
+> $ man grep  
+> $ man 7 regex  
+>
 > 📚
 > </details>
 > 
-> ##### SYNOPSIS, HOW TO USE GREP
+> #### A.I.2) SYNOPSIS, HOW TO USE GREP
 > <details>
 > <summary>📖  grep syntax... </summary>
 > 📚
-> $ GREP [OPTIONS] PATTERN [FILE...]
-> $ GREP [OPTIONS] -e PATTERN ... [FILE...]
-> $ GREP [OPTIONS] -f SCRIPT ... [FILE...]
+>
+> $ GREP [OPTIONS] PATTERN [FILE...]  
+> $ GREP [OPTIONS] -e PATTERN ... [FILE...]  
+> $ GREP [OPTIONS] -f SCRIPT ... [FILE...]  
+>
 > 📚
 > </details>
 > 
-> ##### USE, AREA OF APPLICATION
+> #### A.I.3) USE, AREA OF APPLICATION
 > <details>
-> <summary>📖  what is GREP used for... </summary>
+> <summary>📖  what is grep used for... </summary>
 > 📚
 >
-> GREP  searches  for  PATTERN  in FILE and prints the matching lines or with OPTION -o the matching part. “-” stands for standard input and "" stands for working directory.
+> **Synopsis in words:** Grep searches for PATTERN in FILE.  
+> **Two important options:** It either prints the matching lines, which is the default, or with OPTION `-o`, it only prints the matching part. This is the part the option `--colors` highlights.  
+> **Placeholders:** Both PATTERN and FILE are placeholders for one or many patterns or file.  
+> **Special Files** FILE “-” stands for standard input, and FILE "" stands for working directory. The working directory is what `$ pwd` prints out.  
+>
 > 📚
 > </details>
 > 
-> ##### OPTION for: REGEX Interpreter
+> #### A.I.4) OPTION for: REGEX Interpreter
 > <details>
 > <summary>📖  choose the pattern interpreter wisely... </summary>
-> 📚
-> `-E` PATTERN is an EXTENDED REGEX. USE THIS ONE!
-> `-F` PATTERN is a set of literal strings separated by newlines.
-> `-G` PATTERN is a BASIC REGEX. This is the default. DO NOT USE IT!
-> `-P` PATTERN  is a PERL REGEX. OR USE THIS ONE!
+> 📚  
+>  
+> Option | Purpose  
+> :--------| :--------  
+> `-E` | if PATTERN is an Extended Regex.  
+> `-F` | if PATTERN is a set of literal strings separated by newlines.  
+> `-G` | if PATTERN is a Basic Regex. This is the default.  
+> `-P` | if PATTERN is a Perl Regex.  
 > 📚
 > </details>
 >
-> ##### OPTIONS for: REGEX input from SCRIPT(S) or PATTERN(S)
+> #### A.I.5) OPTIONS for: REGEX input from SCRIPT(S) or PATTERN(S)
 > <details>
 > <summary>📖  if you have pattern files or several patterns...  </summary>
 > 📚
-> `-e` PATTERN use it, when pattern begins with “-”.
-> `-f` SCRIPT get PATTERNS one per line from SCRIPT
+>
+> Option | Purpose 
+> :--------| :--------
+> `-E` | if PATTERN is an Extended Regex.  
+> `-e` PATTERN | use it, when PATTERN begins with “-”.  
+> `-f` SCRIPT | get PATTERNS one per line from SCRIPT.  
 > 📚
 > </details>
 >
-> ##### OPTION for: PATTERN
+> #### A.I.6) OPTION for: PATTERN
 > <details>
 > <summary>📖  ignore case, invert match, matching whole word or line... </summary>
 > 📚
-> `-i` gnore case distinctions [a-z] and [A-Z] is identical.
-> `-v` invert match, i.e. select non-matching lines.
-> `-w` select whole-word matching lines. Equivalent to: \bWORD\b and matches only
-> WORD, [^a-zA-Z0-9_]WORD[^a-zA-Z0-9_] also matches symbol, e.g. -WORD? 
-> -x Select whole-line matching lines. Equivalent to:  ^(PATTERN)$
+>
+> Option | Purpose 
+> :--------| :--------
+> `-E` | if PATTERN is an Extended Regex.  
+> `-i` | ignore case distinctions [a-z] and [A-Z] is identical.  
+> `-v` | invert match, i.e. select non-matching lines.  
+> `-w` | select whole-word matching lines. Equivalent to: \bWORD\b and matches only WORD, whereas [^a-zA-Z0-9_]WORD[^a-zA-Z0-9_] also matches the symbols left and right of WORD, e.g. `-WORD!`  
+> -x | select whole-line matching lines. Equivalent to:  ^(PATTERN)$  
 > 📚
 > </details>
 >
-> ##### OPTION for: FILE, DIRECTORY INPUT
+> #### A.I.7) OPTION for: FILE- and  DIRECTORY INPUT
 > <details>
 > <summary>📖  ignore case, invert match, matching whole word or line... </summary>
 > 📚
-> `-L` print all filenames without match
-> `-l` print all filenames with match
-> `--include=GLOB` search files in GLOB
-> `--exclude=GLOB` skip file with name suffix in GLOB
-> `--exclude-from=FILE` skip files in FILE
-> `--exclude-dir=GLOB` skip directory with name suffix in GLOB.
-> `-r` read and process all files in directory recursively.
-> `-R` same as `-r` but following all symbolic links.
+>
+> Option | Purpose 
+> :--------| :--------
+> `-E` | if PATTERN is an Extended Regex.  
+> `-L` | print all filenames without match.  
+> `-l` | print all filenames with match.  
+> `--include=GLOB` | search files in GLOB.  
+> `--exclude=GLOB` | skip file with name suffix in GLOB.  
+> `--exclude-from=FILE` | skip files in FILE.  
+> `--exclude-dir=GLOB` | skip directory with name suffix in GLOB.  
+> `-r` | read and process all files in directory recursively.  
+> `-R` | same as `-r` but following all symbolic links.  
 > 📚
 > </details>
 >
-> ##### OPTIONS for: OUTPUT
+> #### A.I.8) OPTIONS for: OUTPUT
 > <details>
 > <summary>📖  how do you want the results presented... </summary>
 > 📚
-> `-c` print number of matching lines (or with -v non-matching lines).
-> `--color` highlight matching parts
-> `-o` print matching parts
-> `-H` print file name
-> `-h` print no file names
-> `-n` print line number of FILE
-> `-A` NUM print NUM lines of trailing context after matching lines
-> `-B` NUM print NUM lines of leading context before matching lines
-> `-C` NUM print NUM lines of output context.
+>
+> Option | Purpose 
+> :--------| :--------
+> `-E` | if PATTERN is an Extended Regex.  
+> `-c` | print number of matching lines (or with -v non-matching lines).  
+> `--color` | highlight matching parts.  
+> `-o` | only print matching parts.  
+> `-H` | FILE is one file: also print the file name.  
+> `-h` | FILE are at least two files: print no file names  
+> `-n` | also print line numbers of match in FILE.  
+> `-A` NUM | print NUM lines of trailing context after matching lines.  
+> `-B` NUM | print NUM lines of leading context before matching lines.  
+> `-C` NUM | print NUM lines of output context.  
 > 📚
 > </details>
 >
@@ -139,148 +167,169 @@
 >
 > #### A.II) Extended Regex Rules in a Nutshell
 > <details>
-> <summary>📖  please open the nutshell </summary>
+> <summary>📖  please open the extended regex nutshell </summary>
 > 📚
 >
-> ##### Escape rules
+> #### A.II.1) Escape rules
 > <details>
 > <summary>📖  relevant man pages... </summary>
 > 📚
-> `a-z, A-Z, 0-9`: have literal meaning unescaped
-> `\a-\z, \A-\Z` : some have special meaning escaped
-> \specialCharacters: `^.[$()|*+?{\` have literal meaning escaped
-> specialCharacters: `^.[$()|*+?{\` have special meaning unescaped but not in [ ]
-> Regex\: backslash at the and is ILLEGAL
-> `.` period matches any single character.
+>
+> Regex | Purpose 
+> :--------| :--------
+> `a-z, A-Z, 0-9` | have literal meaning unescaped.  
+> `\a-\z, \A-\Z` | some have special meaning escaped.  
+> \specialCharacters | `^.[$()|*+?{\` have literal meaning escaped.  
+> specialCharacters | `^.[$()|*+?{\` have special meaning unescaped but not in [ ].  
+> Regex\ | backslash at the and is ILLEGAL.  
+> `.` | period matches any single character.  
+> 📚
+> </details>
+> 
+> #### A.II.2) REGEX IS GREEDY
+> <details>
+> <summary>📖  relevant man pages... </summary>
+> 📚
+>
+> Greedy means, it matches the longest possible string  
 >
 > 📚
 > </details>
 > 
-> ##### REGEX IS GREEDY
+> #### A.II.3) Character Classes and Bracket Expressions
 > <details>
 > <summary>📖  relevant man pages... </summary>
 > 📚
-> matches the longest string  
 >
-> 📚
-> </details>
-> 
-> ##### Character Classes and Bracket Expressions
-> <details>
-> <summary>📖  relevant man pages... </summary>
-> 📚
 > Most special- or meta-characters lose their special meaning inside bracket expressions.  
-> `[]   ]`  place literal `]` first  
-> `[  ^ ]`  place literal `^` not first  
-> `[   -]`  place literal `-` last.
-> `[list]` bracket expression matches  any  single character of list  
-> `[^list]` matches any character not in the list.
-> `[a-c]` range expression equal to [abc] or [aBbCc] if env var LC_ALL not set to C.
-> `[:alnum:]` =  `[:alpha:] | [:digit:] = [a-zA-Z0-9]` 
-> `[:lower:]` = `[a-z]`
-> `[:upper:]` = `[A-Z]`
-> `[:space:]` = white spaces: `\f(form feed), \n (NL), \r (CR), \t (Tab), \v (vert Tab)`
-> `[:punct:]` = `[^a-zA-Z0-9 ]` 
-> `[:cntrl:]` = control character
-> `[:graph:]` = any printable character, not ' '
-> `[:print:]` = any printable character, and ' '
-> `[:xdigit:]` = hex: `[0-9a-fA-F]` 
-> `[.collating element.]` e.g. `[[.ch.]]*c` matches the first 5 chars of "chchcc".
+>
+> Regex | Purpose 
+> :--------| :--------
+> `[]   ]` | place literal `]` first.  
+> `[  ^ ]` | place literal `^` not first.  
+> `[   -]` | place literal `-` last.  
+> `[list]` | bracket expression matches any  single character of list.  
+> `[^list]` | matches any character not in the list.  
+> `[a-c]` | range expression equal to [abc] or [aBbCc] if env var LC_ALL not set to C.  
+> `[:alnum:]` | =  `[:alpha:] | [:digit:] = [a-zA-Z0-9]`.  
+> `[:lower:]` | = `[a-z]`.  
+> `[:upper:]` | = `[A-Z]`.  
+> `[:space:]` | white spaces: `\f(form feed), \n (NL), \r (CR), \t (Tab), \v (vert Tab)`.  
+> `[:punct:]` | = `[^a-zA-Z0-9 ]`.  
+> `[:cntrl:]` | control character.  
+> `[:graph:]` | any printable character, not ' '.  
+> `[:print:]` | any printable character, and ' '.  
+> `[:xdigit:]` | hex: `[0-9a-fA-F]`.  
+> `[.collating element.]` | e.g. `[[.ch.]]*c` matches the first 5 chars of "chchcc".  
+> 📚
+> </details>
+> 
+> #### A.II.4) Anchoring
+> <details>
+> <summary>📖  relevant man pages... </summary>
+> 📚
+>
+> Regex | Purpose 
+> :--------| :--------
+> `^` | beginning of line.  
+> `$` | end of line.  
+> `^$` | empty line.  
+> 📚
+> </details>
+> 
+> #### A.II.5) The Backslash Character and Special Expressions
+> <details>
+> <summary>📖  relevant man pages... </summary>
+> 📚
+>
+> Regex | Purpose 
+> :--------| :--------
+> `\<` | empty string at beginning of word.  
+> `\>` | empty string at end of word.  
+> `\b` | empty string at edge of word.  
+> `\B` | empty string not at edge of word.  
+> `\w` | = [_[:alnum:]].  
+> `\W` | = [^_[:alnum:]].  
+> 📚
+> </details>
+> 
+> #### A.II.6) Back References and Subexpressions/Groups
+> <details>
+> <summary>📖  relevant man pages... </summary>
+> 📚
+>
+> Regex | Purpose 
+> :--------| :--------
+> `()` | capturing group.  
+> `\n` | backreference to the nth parenthesized subexpression, n is asingle  digit.  
+> `+r(\w)g\1x` | matches regex.  
+> 📚
+> </details>
+> 
+> #### A.II.7) Repetition: 
+> <details>
+> <summary>📖  relevant man pages... </summary>
+> 📚
+>
+> Regex | Purpose 
+> :--------| :--------
+> *Preceeding Regex is repeated* |
+> `?`     | 0 or 1.  
+> `*`     | 0 or more.  
+> `+`     | 1 or more.  
+> `{n}`   | n.  
+> `{n,}`  | n or more.  
+> `{,m}`  | 0 to m.  
+> `{n,m}` | between n and m.  
+> 📚
+> </details>
+> 
+> #### A.II.8) Concatenation
+> <details>
+> <summary>📖  relevant man pages... </summary>
+> 📚
+>
+> Regex | Purpose 
+> :--------| :--------
+> `PATTERN1 PATTERN2 ...`  | matches a match for the first, followed by a match for the second, and so on.  
+> 📚
+> </details>
+> 
+> #### A.II.9) Alternation
+> <details>
+> <summary>📖  relevant man pages... </summary>
+> 📚
+>
+> Regex | Purpose 
+> :--------| :--------
+> `(PATTERN1 | PATTERN2) -> STRING = PATTERN1->STRING \| PATTERN2->STRING` |matches  any string matching either alternate expression.  
+> 📚
+> </details>
+> 
+> #### A.II.10) Precedence
+> <details>
+> <summary>📖  relevant man pages... </summary>
+> 📚
+>
+> **Rule:** Repetition before concatenation before alternation.  
+> **Override:** A whole expression may be enclosed in parentheses to override these precedence rules and form a subexpression.
 >
 > 📚
 > </details>
 > 
-> ##### Anchoring
+> #### A.II.11) PERL REGEX 
 > <details>
 > <summary>📖  relevant man pages... </summary>
 > 📚
-> `^` beginning of line
-> `$` end of line
-> `^$` empty line
->
-> 📚
-> </details>
 > 
-> ##### The Backslash Character and Special Expressions
-> <details>
-> <summary>📖  relevant man pages... </summary>
-> 📚
-> `\<` empty string at beginning of word  
-> `\>` empty string at end of word
-> `\b` empty string at edge of word
-> `\B` matches the empty string not at edge of word.
-> `\w` = [_[:alnum:]] 
-> `\W` = [^_[:alnum:]].
->
-> 📚
-> </details>
-> 
-> ##### Back References and Subexpressions/Groups
-> <details>
-> <summary>📖  relevant man pages... </summary>
-> 📚
-> `()` capturing group
-> `\n` backreference to the nth parenthesized subexpression, n is asingle  digit.
-> `+r(\w)g\1x` matches regex
->
-> 📚
-> </details>
-> 
-> ##### Repetition: 
-> <details>
-> <summary>📖  relevant man pages... </summary>
-> 📚
-> Preceeding Regex is repeated
-> `?`      0 or 1
-> `*`      0 or more
-> `+`      1 or more
-> `{n}`    n
-> `{n,}`   n or more
-> `{,m}`   0 to m
-> `{n,m}`  between n and m
->
-> 📚
-> </details>
-> 
-> ##### Concatenation
-> <details>
-> <summary>📖  relevant man pages... </summary>
-> 📚
-> `REGEX1 REGEX2 ...`  matches a match for the first, followed by a match for the second, and so on.
->
-> 📚
-> </details>
-> 
-> ##### Alternation
-> <details>
-> <summary>📖  relevant man pages... </summary>
-> 📚
-> `(REGEX1 | REGEX2) -> STRING = REGEX1->STRING | REGEX2->STRING` matches  any string matching either alternate expression.
->
-> 📚
-> </details>
-> 
-> ##### Precedence
-> <details>
-> <summary>📖  relevant man pages... </summary>
-> 📚
-> Repetition before concatenation before alternation.  
-> A whole expression may be enclosed in parentheses to override these precedence rules and form a subexpression.
->
-> 📚
-> </details>
-> 
-> ##### PERL REGEX 
-> <details>
-> <summary>📖  relevant man pages... </summary>
-> 📚
-> `\d` = [0-9]
-> `\Q literal \E` to escape special characters 
-> `(?=…)` Positive lookahead; (?=\d{10})\d{5} 01234 in 0123456789
-> `(?<=…)` Positive lookbehind; (?<=\d)cat cat in 7cat
-> `(?!…)` Negative lookahead; (?!theatre)the\w+ theme
-> `(?<!…)` Negative lookbehind; \w{3}(?<!mon)ster finster
->
+> Regex | Purpose 
+> :--------| --------
+> `\d` | = [0-9].  
+> `\Q literal \E` | to escape special characters.  
+> `(?=…)` | positive lookahead; `(?=\d{10})\d{5}` 01234 in 0123456789.  
+> `(?<=…)` | positive lookbehind; `(?<=\d)cat` cat in 7cat.  
+> `(?!…)` | negative lookahead; `(?!theatre)the\w+` matches e.g. theme.  
+> `(?<!…)` | negative lookbehind; `\w{3}(?<!mon)ster` matches e.g. finster.  
 > 📚
 > </details>
 >
@@ -290,17 +339,17 @@
 > #### A.III) GREP and Expanded Regex Examples
 >
 > <details>
-> <summary>📖  show me the framework functions </summary>
+> <summary>📖  please open the regex example nutshell </summary>
 > 📚
 > 
-> finds all lines that contain ‘lara’ or ‘peter’.
->      grep -E 'lara | peter' /home/foo/bar
+> Finds all lines that contain ‘lara’ or ‘peter’.  
+>      grep -E 'lara | peter' ./foo/bar
 >
-> finds all lines that contain both ‘lara’ and ‘peter’.
->      grep -E 'lara' /home/foo/bar | grep 'peter'
+> Find all lines that contain both ‘lara’ and ‘peter’.  
+>      grep -E 'lara' ./foo/bar | grep 'peter'
 >
-> search in both standard input and in files?
->     cat /home/foo/bar/a.txt | grep -E 'cool' - /tmp/b.txt
+> Search in both standard input and in files.  
+>     cat ./foo/bar/a.txt | grep -E 'cool' - /tmp/b.txt
 >
 > match across lines?
 > - transform the input before giving it to ‘grep’
