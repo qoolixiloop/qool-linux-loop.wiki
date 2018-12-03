@@ -1,14 +1,189 @@
 <h1 align="center"> qool-linux-loop.wiki </h1>
-<h2 align="center"> How to use the 'GREP' Command-Line-Utility efficiently  </h2>
-coming soon
+<h2 align="center"> The 'GREP' Command-Line-Utility in a Nutshell  </h2>
 
 
+### 💖 Welcome Dear Friend!  
+> You are visiting the qoolixiloop **Linux Wiki**. Please read on, if you like to find out, how you can profit from it.  
+> Enjoy!  
+> :sparkles:
 
 
+### ⏳ TL;DR 
+> Usually, GREP is only one of many command line utilities Linux professionals use. Especially, if only used from time to time, switching to it again is easy, if one either has an eidetic memory or a good **GREP Tutorial** at one's fingertips. For all those not like BBT's Sheldon Cooper, this Wiki page might be a real game changer.  
+>
+> <details>
+> <summary> 📖  show more about the content of this site </summary>
+> ⏳
+>
+> #### Word of advice
+> There are several different so called flavours of Regex available. This means the same `pattern` can be interpreted differently, depending on which REGEX interpreter is used. My advice is to always use GREP with either the `-E` or the `-P` option. These two option flags interprete the given `pattern` as either **EXTENDED REGEX** or **PERL REGEX**, respectively.  
+>
+> There are also several other Unix command line utilities and languages available to do the same tasks, but with a broader range of use cases. GREP can apply patterns only to exactly one line. In case more complicated search patterns are needed, **AWK**, **SED**, **Perl** or **Python** could be an option, in which one can define `patterns` for blocks of lines.  
+>
+> In case the **encoding** of input or output has to be changed, GREP needs help from Unix utilities like **ICONV** or **ENCA**. At this point, I normally switch to PYTHON, but I am sure, the Unix tools are also perfectly fine.  
+>
+> The next section [GREP in a Nutshell][51] gives a very concise overview about GREP options and EXTENDED REGEX rules as well as some examples.  
+>
+> ⏳
+>
+> </details>
 
 
+### 📚 GREP in a Nutshell
+> The first section contains a small clickable tutorial. It can very well be used as a reference table for **GREP** and **EXTENDED REGEX**, because it provides the information in a very compact and structured way. The second section provides the **BASH examples script**, which was used to run the examples show in the last subsection of the tutorial.  
+>
+> ### A) The Tutorial
+> The tutorial contains three subsections. First, a GREP options list. Second, the EXTENDED REGEX rule set. And third, some examples.  
+> <details>
+> <summary>📖  please click here to open the tutorial </summary>
+> 📚
+>
+> #### A.I) GREP explained in a Nutshell
+> <details>
+> <summary>📖  please open the nutshell... </summary>
+> 📚
+>
+> ##### INTERNAL HELP
+> <details>
+> <summary>📖  relevant man pages... </summary>
+> 📚
+> $ man grep
+> $ man 7 regex
+> 📚
+> </details>
+> 
+> ##### SYNOPSIS, HOW TO USE GREP
+> <details>
+> <summary>📖  grep syntax... </summary>
+> 📚
+> $ GREP [OPTIONS] PATTERN [FILE...]
+> $ GREP [OPTIONS] -e PATTERN ... [FILE...]
+> $ GREP [OPTIONS] -f SCRIPT ... [FILE...]
+> 📚
+> </details>
+> 
+> ##### USE, AREA OF APPLICATION
+> <details>
+> <summary>📖  what is GREP used for... </summary>
+> 📚
+>
+> GREP  searches  for  PATTERN  in FILE and prints the matching lines or with OPTION -o the matching part. “-” stands for standard input and "" stands for working directory.
+> 📚
+> </details>
+> 
+> ##### OPTION for: REGEX Interpreter
+> <details>
+> <summary>📖  choose the pattern interpreter wisely... </summary>
+> 📚
+> `-E` PATTERN is an EXTENDED REGEX. USE THIS ONE!
+> `-F` PATTERN is a set of literal strings separated by newlines.
+> `-G` PATTERN is a BASIC REGEX. This is the default. DO NOT USE IT!
+> `-P` PATTERN  is a PERL REGEX. OR USE THIS ONE!
+> 📚
+> </details>
+>
+> ##### OPTIONS for: REGEX input from SCRIPT(S) or PATTERN(S)
+> <details>
+> <summary>📖  if you have pattern files or several patterns...  </summary>
+> 📚
+> `-e` PATTERN use it, when pattern begins with “-”.
+> `-f` SCRIPT get PATTERNS one per line from SCRIPT
+> 📚
+> </details>
+>
+> ##### OPTION for: PATTERN
+> <details>
+> <summary>📖  ignore case, invert match, matching whole word or line... </summary>
+> 📚
+> `-i` gnore case distinctions [a-z] and [A-Z] is identical.
+> `-v` invert match, i.e. select non-matching lines.
+> `-w` select whole-word matching lines. Equivalent to: \bWORD\b and matches only
+> WORD, [^a-zA-Z0-9_]WORD[^a-zA-Z0-9_] also matches symbol, e.g. -WORD? 
+> -x Select whole-line matching lines. Equivalent to:  ^(PATTERN)$
+> 📚
+> </details>
+>
+> ##### OPTIONS for: OUTPUT
+> <details>
+> <summary>📖  how do you want the results presented... </summary>
+> 📚
+> `-c` print number of matching lines (or with -v non-matching lines).
+> `--color` highlight matching parts
+> `-o` print matching parts
+> `-H` print file name
+> `-h` print no file names
+> `-n` print line number of FILE
+> `-A` NUM print NUM lines of trailing context after matching lines
+> `-B` NUM print NUM lines of leading context before matching lines
+> `-C` NUM print NUM lines of output context.
+> 📚
+> </details>
+>
+> 📚
+> </details>
+>
+> #### A.II) Extended Regex Rules in a Nutshell
+> <details>
+> <summary>📖  please open the nutshell </summary>
+> 📚
+>
+>
+> 📚
+> </details>
+>
+> #### A.III) GREP and Expanded Regex Examples
+>
+> <details>
+> <summary>📖  show me the framework functions </summary>
+> 📚
+> 
+>
+>
+>
+>
+> All right, that's it, congratulation! That went really well. We already reached the end of one of the most concise free tutorials about GREP command line utility, that can be found on the internet. After a short break, you probably also want to have a look at the [link section][52] below or even visit one of my other repositories. You can find all the links on the [Home page][902] of this Wiki repository. If you would like to make a donation you can go to the [About Me][53] section or click the Donate Paypal-button. 
+>
+> Thank you very much for reading this tutorial. I hope you enjoyed it!
+>
+> 📚
+> </details>
+>
+> 📚
+> </details>
+> 
+> ### B) The GREP test scripts in text form
+>
+> <details>
+> <summary>📖  C) show me both scripts in text form </summary>
+> 📚
+>
+> ```Bash
+> ```
+>
+> ```Bash
+> ```
+>
+> 📚
+> </details>
 
 
+### 🌎 Links
+> Please click the button below, if you would like to navigate to another page of
+this repository.
+> <details>
+> <summary> 📖 click me to see the links </summary>
+> 🌎 
+>
+> [Linux Code: Scripts to download][901]  
+> [Linux Wiki: Home][902]  
+> [Linux Wiki: SED in explained in a nutshell][903]  
+> [Linux Wiki: Learning SED from example][904]  
+> [Linux Wiki: GREP explained in a nutshell][905]  
+> [Linux Wiki: Learning GREP from example][906]  
+> [Linux Wiki: CUT explained in a nutshell ][907]  
+>
+> 🌎 
+> </details>
 
 
 ### 💻 About me

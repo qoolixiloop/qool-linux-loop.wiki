@@ -1,12 +1,109 @@
 <h1 align="center"> qool-linux-loop.wiki </h1>
 <h2 align="center"> Learn the 'GREP' Command-Line-Utility from example </h2>
-coming soon
 
 
+### 💖 Welcome Dear Friend!  
+> You are visiting the qoolixiloop **Linux Wiki**. Please read on, if you like to find out, how you can profit from it.  
+> Enjoy!  
+> :sparkles:
 
 
+### ⏳ TL;DR 
+> Usually, GREP is only one of many command line utilities Linux professionals use. Especially, if only used from time to time, switching to it again is easy, if one either has an eidetic memory or a good **GREP Tutorial** at one's fingertips. For all those not like BBT's Sheldon Cooper, this Wiki page might be a real game changer.  
+>
+> <details>
+> <summary> 📖  show more about the content of this site </summary>
+> ⏳
+>
+> #### Why should one use an over 40 year old Unix Command Line Utility 
+>
+> <details>
+> <summary> 📖  show me the reason why </summary>
+> ⏳
+>
+> The next section [GREP][51] follows these rules and additionally provides many useful helper- or template function, which I termed **framework functions**.  
+>
+> ⏳
+> </details>
+>
+> ⏳
+>
+> </details>
 
 
+### 📚 GREP
+> This section contains .  
+>
+>
+> ### B) The Tutorial
+>
+> <details>
+> <summary>📖  please click here to open the tutorial </summary>
+> 📚
+>
+> #### B.II) Extended Regex Rules in detail
+> <details>
+> <summary>📖  show me the framework overview text and image </summary>
+> 📚
+>
+>
+> 📚
+> </details>
+>
+> #### B.II) GREP and Expanded Regex Examples
+>
+> <details>
+> <summary>📖  show me the framework functions </summary>
+> 📚
+> 
+> All right, that's it, congratulation! That went really well. We already reached the end of one of the most informative and comprehensive free tutorials about Bash scripting, that can be found on the internet. After a short break, you probably also want to have a look at the [link section][52] below or even visit one of my other repositories. You can find all the links on the [Home page][402] of this Wiki repository. If you would like to make a donation you can go to the [About Me][53] section or click the Donate Paypal-button. 
+>
+> Thank you very much for reading this tutorial. I hope you enjoyed it!
+>
+> ![ask user][5]
+>
+> 📚
+> </details>
+>
+> 📚
+> </details>
+> 
+> 📚
+> </details>
+>
+> ### C) The GREP test scripts in text form
+>
+> <details>
+> <summary>📖  C) show me both scripts in text form </summary>
+> 📚
+>
+> ```Bash
+> ```
+>
+> ```Bash
+> ```
+>
+> 📚
+> </details>
+
+
+### 🌎 Links
+> Please click the button below, if you would like to navigate to another page of
+this repository.
+> <details>
+> <summary> 📖 click me to see the links </summary>
+> 🌎 
+>
+> [Linux Code: Scripts to download][901]  
+> [Linux Wiki: Home][902]  
+> [Linux Wiki: SED in explained in a nutshell][903]  
+> [Linux Wiki: Learning SED from example][904]  
+> [Linux Wiki: GREP explained in a nutshell][905]  
+> [Linux Wiki: Learning GREP from example][906]  
+> [Linux Wiki: CUT explained in a nutshell ][907]  
+>
+> 🌎 
+> </details>
 
 
 ### 💻 About me

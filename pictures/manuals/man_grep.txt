@@ -1,0 +1,120 @@
+GREP [OPTIONS] PATTERN [FILE...]
+GREP [OPTIONS] -e PATTERN ... [FILE...]
+GREP [OPTIONS] -f SCRIPT ... [FILE...]
+
+GREP  searches  for  PATTERN  in FILE and prints the matching lines or with
+OPTION -o the matching part. “-” stands for standard input and "" stands for
+working directory.
+
+OPTIONS
+REGEX Verions:
+-E PATTERN is an EXTENDED REGEX. USE THIS ONE!
+-F PATTERN is a set of literal strings separated by newlines.
+-G PATTERN is a BASIC REGEX. This is the default. DO NOT USE IT!
+-P PATTERN  is a PERL REGEX. OR USE THIS ONE!
+Get REGEX from SCRIPT or PATTERN:
+-e PATTERN use it, when pattern begins with “-”.
+-f SCRIPT get PATTERNS one per line from SCRIPT
+RULES for PATTERN
+-i gnore case distinctions [a-z] and [A-Z] is identical.
+-v invert match, i.e. select non-matching lines.
+-w select whole-word matching lines. Equivalent to: \bWORD\b and matches only
+WORD, [^a-zA-Z0-9_]WORD[^a-zA-Z0-9_] also matches symbol, e.g. -WORD? 
+-x Select whole-line matching lines. Equivalent to:  ^(PATTERN)$
+OUTPUT
+-c print number of matching lines (or with -v non-matching lines).
+--color highlight matching parts
+-o print matching parts
+Output Line Prefix Control
+-H print file name
+-h print no file names
+-n print line number of FILE
+Context Line Control
+-A NUM, --after-context=NUM
+       Print NUM lines of trailing context after matching lines.  Places a line containing  a  group  separator
+       (--)  between  contiguous  groups of matches.  With the -o or --only-matching option, this has no effect
+       and a warning is given.
+
+-B NUM, --before-context=NUM
+       Print NUM lines of leading context before matching lines.  Places a line containing  a  group  separator
+       (--)  between  contiguous  groups of matches.  With the -o or --only-matching option, this has no effect
+       and a warning is given.
+
+-C NUM, -NUM, --context=NUM
+       Print NUM lines of output context.  Places a line containing a group separator (--)  between  contiguous
+       groups of matches.  With the -o or --only-matching option, this has no effect and a warning is given.
+
+
+REGULAR EXPRESSIONS
+A regular expression is a pattern that describes  a  set  of  strings.   Regular  expressions  are  constructed
+analogously to arithmetic expressions, by using various operators to combine smaller expressions.
+
+grep  understands  three  different  versions of regular expression syntax: “basic” (BRE), “extended” (ERE) and
+“perl” (PCRE).  In GNU grep there is no difference  in  available  functionality  between  basic  and  extended
+syntaxes.   In  other  implementations, basic regular expressions are less powerful.  The following description
+applies to extended regular expressions; differences for basic regular expressions are  summarized  afterwards.
+Perl-compatible  regular  expressions  give  additional  functionality, and are documented in pcresyntax(3) and
+pcrepattern(3), but work only if PCRE is available in the system.
+
+The fundamental building blocks are the regular expressions that match a single  character.   Most  characters,
+including  all  letters  and  digits,  are  regular expressions that match themselves.  Any meta-character with
+special meaning may be quoted by preceding it with a backslash.
+
+The period . matches any single character.
+
+Character Classes and Bracket Expressions
+A bracket expression is a list of characters enclosed by [ and ].  It matches  any  single  character  in  that
+list;  if  the  first  character of the list is the caret ^ then it matches any character not in the list.  For
+example, the regular expression [0123456789] matches any single digit.
+
+Within a bracket expression, a range expression consists of two characters separated by a hyphen.   It  matches
+any  single  character  that sorts between the two characters, inclusive, using the locale's collating sequence
+and character set.  For example, in the default C locale, [a-d] is equivalent to  [abcd].   Many  locales  sort
+characters  in  dictionary order, and in these locales [a-d] is typically not equivalent to [abcd]; it might be
+equivalent to [aBbCcDd], for example.  To obtain the traditional interpretation of bracket expressions, you can
+use the C locale by setting the LC_ALL environment variable to the value C.
+
+Finally,  certain  named  classes  of  characters are predefined within bracket expressions, as follows.  Their
+names are self explanatory, and they are [:alnum:],  [:alpha:],  [:cntrl:],  [:digit:],  [:graph:],  [:lower:],
+[:print:], [:punct:], [:space:], [:upper:], and [:xdigit:].  For example, [[:alnum:]] means the character class
+of numbers and letters in the current locale.  In the C locale and ASCII character set encoding,  this  is  the
+same  as [0-9A-Za-z].  (Note that the brackets in these class names are part of the symbolic names, and must be
+included in addition to the brackets delimiting the  bracket  expression.)   Most  meta-characters  lose  their
+special  meaning inside bracket expressions.  To include a literal ] place it first in the list.  Similarly, to
+include a literal ^ place it anywhere but first.  Finally, to include a literal - place it last.
+
+Anchoring
+The caret ^ and the dollar sign $ are meta-characters that respectively match the empty string at the beginning
+and end of a line.
+
+The Backslash Character and Special Expressions
+The  symbols  \<  and \> respectively match the empty string at the beginning and end of a word.  The symbol \b
+matches the empty string at the edge of a word, and \B matches the empty string provided it's not at  the  edge
+of a word.  The symbol \w is a synonym for [_[:alnum:]] and \W is a synonym for [^_[:alnum:]].
+
+Preceeding Regex is repeated:
+?      0 or 1
+*      0 or more
++      1 or more
+{n}    n
+{n,}   n or more
+{,m}   0 to m
+{n,m}  between n and m
+
+Concatenation
+
+Two  regular  expressions  may  be  concatenated; the resulting regular expression matches any string formed by
+concatenating two substrings that respectively match the concatenated expressions.
+
+Alternation
+Two regular expressions may be joined by the infix operator |; the resulting  regular  expression  matches  any
+string matching either alternate expression.
+
+Precedence
+Repetition  takes  precedence  over  concatenation,  which  in turn takes precedence over alternation.  A whole
+expression may be enclosed in parentheses to override these precedence rules and form a subexpression.
+
+Back References and Subexpressions
+The back-reference \n, where n is a  single  digit,  matches  the  substring  previously  matched  by  the  nth
+parenthesized subexpression of the regular expression.
+
