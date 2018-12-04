@@ -1,1 +1,359 @@
-coming soon
+<h1 align="center"> qool-linux-loop.wiki </h1>
+<h2 align="center"> Regex: Cheet-Sheet for Regular Expressions  </h2>
+
+
+### 💖 Welcome Dear Friend!  
+> You are visiting the qoolixiloop **Linux Wiki**. Please read on, if you like to find out, how you can profit from it.  
+> Enjoy!  
+> :sparkles:
+
+
+### ⏳ TL;DR 
+> Usually, Regex is only one of many languages Linux professionals use. Especially, if only used from time to time, switching to it again is easy, if one either has an eidetic memory or a good **Regex Cheet-Sheet** at one's fingertips. For all those not like BBT's Sheldon Cooper, this Wiki page might be a real game changer.  
+>
+> <details>
+> <summary> 📖  show me some more introduction </summary>
+> ⏳
+>
+> #### Word of advice
+> There are several different so called flavours of Regex available. This means the same `pattern` can be interpreted differently, depending on which Regex interpreter is used. My advice is to use either **Extended Regex** or **Perl Regex**.  
+>
+> There are several Unix command line utilities and languages available, which can be run with a regex pattern. Grep is one, that can apply patterns to one line at a time, even though with the `-z` option flag, there is a way around that. In case more complicated search patterns are needed, **AWK**, **SED**, **Perl** or **Python** could be an option, in which one can define `patterns` for blocks of lines.  
+>
+> In case the **encoding** of input or output has to be changed, Unix utilities like **iconv** or **enca** can be used. At this point, I normally switch to Python, but I am sure, the Unix tools are also perfectly fine.  
+>
+> The next section [Regex Cheet-Sheet][51] gives a very concise overview about Extended Regex rules.  
+>
+> ⏳
+>
+> </details>
+
+### 📚 The REGEX Cheet-Sheet
+> Please click the button below, to see an overview of the eleven subsections. Most of them hold a table, which consists of the most important concepts or rules and short explanations. Where useful an example is added to clarify.
+> <details>
+> <summary>📖  open the cheet sheet </summary>
+> 📚
+>
+> #### A.1) Regex operators and escape rules
+> <details>
+> <summary>📖  literal vs. special meaning... </summary>
+> 📚
+>
+> Regex | Purpose 
+> :--------| :--------
+> `a-z, A-Z, 0-9` | have literal meaning unescaped.  
+> `\a-\z, \A-\Z` | some have special meaning escaped.  
+> \specialCharacters | `^.[$()|*+?{\` have literal meaning escaped.  
+> specialCharacters | `^.[$()|*+?{\` have special meaning unescaped but not in [ ].  
+> Regex\ | backslash at the and is ILLEGAL.  
+> `.` | period matches any single character.  
+> 📚
+> </details>
+> 
+> #### A.2) Regex is greedy
+> <details>
+> <summary>📖  what does that even mean...? </summary>
+> 📚
+>
+> Greedy means, Regex always matches the longest possible string  
+>
+> 📚
+> </details>
+> 
+> #### A.3) Character Classes and Bracket Expressions
+> <details>
+> <summary>📖  the square bracket... </summary>
+> 📚
+>
+> Most special- or meta-characters lose their special meaning inside bracket expressions.  
+>
+> Regex | Purpose 
+> :--------| :--------
+> `[]   ]` | place literal `]` first.  
+> `[  ^ ]` | place literal `^` not first.  
+> `[   -]` | place literal `-` last.  
+> `[list]` | bracket expression matches any  single character of list.  
+> `[^list]` | matches any character not in the list.  
+> `[a-c]` | range expression equal to [abc] or [aBbCc] if env var LC_ALL not set to C.  
+> `[:alnum:]` | =  `[:alpha:] | [:digit:] = [a-zA-Z0-9]`.  
+> `[:lower:]` | = `[a-z]`.  
+> `[:upper:]` | = `[A-Z]`.  
+> `[:space:]` | white spaces: `\f(form feed), \n (NL), \r (CR), \t (Tab), \v (vert Tab)`.  
+> `[:punct:]` | = `[^a-zA-Z0-9 ]`.  
+> `[:cntrl:]` | control character.  
+> `[:graph:]` | any printable character, not ' '.  
+> `[:print:]` | any printable character, and ' '.  
+> `[:xdigit:]` | hex: `[0-9a-fA-F]`.  
+> `[.collating element.]` | e.g. `[[.ch.]]*c` matches the first 5 chars of "chchcc".  
+> 📚
+> </details>
+> 
+> #### A.4) Anchoring
+> <details>
+> <summary>📖  the opterators ^ and $... </summary>
+> 📚
+>
+> Regex | Purpose 
+> :--------| :--------
+> `^` | beginning of line.  
+> `$` | end of line.  
+> `^$` | empty line.  
+> 📚
+> </details>
+> 
+> #### A.5) Special Expressions for Whole Words
+> <details>
+> <summary>📖  operators to find words... </summary>
+> 📚
+>
+> Regex | Purpose 
+> :--------| :--------
+> `\<` | empty string at beginning of word.  
+> `\>` | empty string at end of word.  
+> `\b` | empty string at edge of word.  
+> `\B` | empty string not at edge of word.  
+> `\w` | = [_[:alnum:]].  
+> `\W` | = [^_[:alnum:]].  
+> 📚
+> </details>
+> 
+> #### A.6) Back References and Subexpressions/Groups
+> <details>
+> <summary>📖  Groups () can be referenced... </summary>
+> 📚
+>
+> Regex | Purpose 
+> :--------| :--------
+> `()` | capturing group.  
+> `\n` | backreference to the nth parenthesized subexpression, n is asingle  digit.  
+> `+r(\w)g\1x` | matches regex.  
+> 📚
+> </details>
+> 
+> #### A.7) Repetition 
+> <details>
+> <summary>📖  how many times... </summary>
+> 📚
+>
+> Regex | Purpose 
+> :--------| :--------
+> *Preceeding Regex is repeated* |
+> `?`     | 0 or 1.  
+> `*`     | 0 or more.  
+> `+`     | 1 or more.  
+> `{n}`   | n.  
+> `{n,}`  | n or more.  
+> `{,m}`  | 0 to m.  
+> `{n,m}` | between n and m.  
+> 📚
+> </details>
+> 
+> #### A.8) Concatenation
+> <details>
+> <summary>📖  first pattern1 then pattern2... </summary>
+> 📚
+>
+> Regex | Purpose 
+> :--------| :--------
+> `PATTERN1 PATTERN2 ...`  | matches a match for the first, followed by a match for the second, and so on.  
+> 📚
+> </details>
+> 
+> #### A.9) Alternation
+> <details>
+> <summary>📖  logical OR... </summary>
+> 📚
+>
+> Regex | Purpose 
+> :--------| :--------
+> `(PATTERN1 \| PATTERN2) -> STRING = PATTERN1->STRING \| PATTERN2->STRING` |matches  any string matching either alternate expression.  
+> 📚
+> </details>
+> 
+> #### A.10) Precedence
+> <details>
+> <summary>📖  which rules have more weight... </summary>
+> 📚
+>
+> **Rule:** Repetition before concatenation before alternation.  
+> **Override:** A whole expression may be enclosed in parentheses to override these precedence rules and form a subexpression.
+>
+> 📚
+> </details>
+> 
+> #### A.11) PERL Regex 
+> <details>
+> <summary>📖  an even more powerful interpreter... </summary>
+> 📚
+> 
+> Regex | Purpose 
+> :--------| --------
+> `\d` | = [0-9].  
+> `\Q literal \E` | to escape special characters.  
+> `(?=…)` | positive lookahead; `(?=\d{10})\d{5}` 01234 in 0123456789.  
+> `(?<=…)` | positive lookbehind; `(?<=\d)cat` cat in 7cat.  
+> `(?!…)` | negative lookahead; `(?!theatre)the\w+` matches e.g. theme.  
+> `(?<!…)` | negative lookbehind; `\w{3}(?<!mon)ster` matches e.g. finster.  
+> 📚
+> </details>
+>
+> 📚
+> 
+> That's it, congratulation! We already reached the end of one of the most concise free Regex Cheet-Sheets, that can be found on the internet. After a short break, you probably also want to have a look at the [link section][52] below or even visit one of my other repositories. You can find all the links on the [Home page][902] of this Wiki repository. If you would like to make a donation you can go to the [About Me][53] section or click the Donate Paypal-button. 
+>
+> Thank you very much for using this Regex Cheet-Sheet. I hope you enjoyed it!
+>
+> </details>
+>
+
+
+### 🌎 Links
+> Please click the button below, if you would like to navigate to another page of
+this repository.
+> <details>
+> <summary> 📖 click me to see the links </summary>
+> 🌎 
+>
+> [Linux Code: Scripts to download][901]  
+> [Linux Wiki: Home][902]  
+> [Linux Wiki: SED in explained in a nutshell][903]  
+> [Linux Wiki: Learning SED from example][904]  
+> [Linux Wiki: GREP explained in a nutshell][905]  
+> [Linux Wiki: Learning Grep from example][906]  
+> [Linux Wiki: CUT explained in a nutshell ][907]  
+>
+> 🌎 
+> </details>
+
+
+### 💻 About me
+> My name is Roland Benz, I live in Zurich, Switzerland and decided spontaneously to dedicate my time and knowledge to some projects on GitHub. By clicking the button below you will get all the necessary information with respect to hiring and donations.
+>
+> <details>
+> <summary> 📖 please click me ... </summary>
+>
+> :dizzy:
+>
+> ##### Hiring and Collaboration
+> There is a [personal repository][602] dedicated to hiring and collaboration. If you are located in Switzerland this is the place, where you can find some sort of CV and contact information.
+>
+> ##### Donations 
+> The qoolixiloop repositories will constantly be filled with great content. This service to the general public comes as a huge effort from my side. In case you are a wealthy person or an executive of a big organization, not knowing, where to invest all the money that is pouring in, there is hope on the horizon. Below you will find my lonely and empty bank account, grateful and happy about any kind of attention. 
+>
+> :dizzy:
+>
+> <details>
+> <summary> 📖 show details for a bank transfer </summary>
+>
+> :dizzy:
+>
+> Details for a bank transfer to my account   
+> Informations pour un virement bancaire sur mon compte   
+> Detalles para una transferencia bancaria a mi cuenta   
+> Angaben für eine Überweisungen auf mein Konto   
+>
+> | :dizzy:                  | Details / Information / Detalles / Angaben  
+> | :--------------------------- | :--------------------------------------- |   
+> BIC (SWIFT-Code) of my bank | POFICHBEXXX   
+> BIC (SWIFT-Code) de ma banque | POFICHBEXXX   
+> BIC (SWIFT-Code) de mi banco | POFICHBEXXX 
+> BIC (SWIFT-Code) meiner Bank |	POFICHBEXXX   
+> :dizzy: | :dizzy: |
+> Name/Adresse of my bank |  PostFinance AG, Mingerstrasse 20, 3030 Bern, Switzerland   
+> Nom et adresse de ma banque | PostFinance AG, Mingerstrasse 20, 3030 Bern, Suisse   
+> Nombre y dirección de mi banco | PostFinance AG, Mingerstrasse 20, 3030 Bern, Suiza  
+> Name/Adresse meiner Bank |  PostFinance AG, Mingerstrasse 20, 3030 Bern, Schweiz   
+> :dizzy: | :dizzy: |
+> My account number (IBAN)   |  CH08 0900 0000 8007 4635 1   
+> Mon numéro de compte |  CH08 0900 0000 8007 4635 1   
+> Mi número de cuenta |  CH08 9000 0000 8007 4635 1   
+> Meine Kontonummer (IBAN)   |  CH08 0900 0000 8007 4635 1   
+> :dizzy: | :dizzy: |
+> My name and address | Roland Benz, Felsber 2, 8052 Zurich, Switzerland   
+> Mon nom et adresse  | Roland Benz, Felsber 2, 8052 Zurich, Suisse   
+> Mi nombre y dirección | Roland Benz, Felsberg 2, 8052 Zurich, Suiza   
+> Mein Name und Adresse  | Roland Benz, Felsberg 2, 8052 Zürich, Schweiz	 
+>
+> :dizzy:
+> </details>
+>
+> </details>
+
+
+<p align="center">
+<a href="https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=ZJSNJNBGL8MVE&source=url" target="_blank">
+  <img src="https://www.paypalobjects.com/en_US/CH/i/btn/btn_donateCC_LG.gif"/>
+</a>  
+</p>
+
+------------------------
+qoolixiloop, 4. Dec. 2018  
+
+
+
+
+[//]: # (links only needed for 'qool-tmux-loop.wiki')
+
+[51]: #-the-regex-cheet-sheet
+[52]: #-links
+[53]: #-about-me
+
+[//]: # (github.com links of 'Code: README.md' and 'Wiki: Home.md')
+
+[101]: https://github.com/qoolixiloop/qool-helloworld-loop "qool-helloworld-loop"
+[102]: https://github.com/qoolixiloop/qool-helloworld-loop/wiki "qool-helloworld-loop.wiki"
+[201]: https://github.com/qoolixiloop/qool-angular2-loop "qool-angular2-loop"
+[202]: https://github.com/qoolixiloop/qool-angular2-loop/wiki "qool-angular2-loop.wiki"
+[301]: https://github.com/qoolixiloop/qool-awk-loop "qool-awk-loop"
+[302]: https://github.com/qoolixiloop/qool-awk-loop/wiki "wikiqool-awk-loop.wiki"
+[401]: https://github.com/qoolixiloop/qool-bash-loop "qool-bash-loop"
+[402]: https://github.com/qoolixiloop/qool-bash-loop/wiki "wikiqool-bash-loop.wiki"
+[501]: https://github.com/qoolixiloop/qool-c-loop "qool-c-loop"
+[502]: https://github.com/qoolixiloop/qool-c-loop/wiki "qool-c-loop/wiki"
+[601]: https://github.com/qoolixiloop/qool-cv-loop "qool-cv-loop"
+[602]: https://github.com/qoolixiloop/qool-cv-loop/wiki "qool-cv-loop/wiki"
+[701]: https://github.com/qoolixiloop/qool-git-loop "qool-git-loop"
+[702]: https://github.com/qoolixiloop/qool-git-loop/wiki "qool-git-loop/wiki"
+[801]: https://github.com/qoolixiloop/qool-java-loop "qool-java-loop"
+[802]: https://github.com/qoolixiloop/qool-java-loop/wiki "qool-java-loop/wiki"
+[901]: https://github.com/qoolixiloop/qool-linux-loop "qool-linux-loop"
+[902]: https://github.com/qoolixiloop/qool-linux-loop/wiki "qool-linux-loop/wiki"
+[1001]: https://github.com/qoolixiloop/qool-markdown-loop "qool-markdown-loop"
+[1002]: https://github.com/qoolixiloop/qool-markdown-loop/wiki "qool-markdown-loop/wiki"
+[1101]: https://github.com/qoolixiloop/qool-python-loop "qool-python-loop"
+[1102]: https://github.com/qoolixiloop/qool-python-loop/wiki "qool-python-loop/wiki"
+[1201]: https://github.com/qoolixiloop/qool-springboot-loop "qool-springboot-loop"
+[1202]: https://github.com/qoolixiloop/qool-springboot-loop/wiki "qool-springboot-loop/wiki"
+[1301]: https://github.com/qoolixiloop/qool-tmux-loop "qool-tmux-loop"
+[1302]: https://github.com/qoolixiloop/qool-tmux-loop/wiki "qool-tmux-loop/wiki"
+[1401]: https://github.com/qoolixiloop/qool-vim-loop "qool-vim-loop"
+[1402]: https://github.com/qoolixiloop/qool-vim-loop/wiki "qool-vim-loop/wiki"
+[1501]: https://github.com/qoolixiloop/qool-.vimrc-loop "qool-.vimrc-loop"
+[1502]: https://github.com/qoolixiloop/qool-.vimrc-loop/wiki "qool-.vimrc-loop/wiki"
+
+
+[//]: # (github.com links of all other 'Wiki: pages.md')
+
+[303]: https://github.com/qoolixiloop/qool-awk-loop/wiki/awk-cheet-sheet
+[304]: https://github.com/qoolixiloop/qool-awk-loop/wiki/bash-script-with-awk-to-learn-from-example
+[403]: https://github.com/qoolixiloop/qool-bash-loop/wiki/bash-script-to-learn-from-example
+[404]: https://github.com/qoolixiloop/qool-bash-loop/wiki/bash-script-template
+[405]: https://github.com/qoolixiloop/qool-bash-loop/wiki/bash-scripting-cheetsheet
+[406]: https://github.com/qoolixiloop/qool-bash-loop/wiki/bash-scripting-reference-cards
+[703]: https://github.com/qoolixiloop/qool-git-loop/wiki/a-.gitignore-template
+[704]: https://github.com/qoolixiloop/qool-git-loop/wiki/commands-and-graphical-representation
+[903]: https://github.com/qoolixiloop/qool-linux-loop/wiki/sed-in-a-nutshell
+[904]: https://github.com/qoolixiloop/qool-linux-loop/wiki/bash-script-with-sed-to-learn-from-example
+[905]: https://github.com/qoolixiloop/qool-linux-loop/wiki/grep-in-a-nutshell
+[906]: https://github.com/qoolixiloop/qool-linux-loop/wiki/bash-script-with-grep-to-learn-from-example
+[907]: https://github.com/qoolixiloop/qool-linux-loop/wiki/cut-in-a-nutshell
+[908]: https://github.com/qoolixiloop/qool-linux-loop/wiki/regex-cheetsheet
+[1003]: https://github.com/qoolixiloop/qool-markdown-loop/wiki/browser-navigation-with-grip-running
+[1004]: https://github.com/qoolixiloop/qool-markdown-loop/wiki/add-paypal-button
+[1005]: https://github.com/qoolixiloop/qool-markdown-loop/wiki/add-images
+[1303]: https://github.com/qoolixiloop/qool-tmux-loop/wiki/pair-programming-with-tmate
+[1304]: https://github.com/qoolixiloop/qool-tmux-loop/wiki/tmux-cheet-sheet
+[1305]: https://github.com/qoolixiloop/qool-tmux-loop/wiki/tmux-start-up-script
+[1503]: https://github.com/qoolixiloop/qool-.vimrc-loop/wiki/My-.vimrc-configruation-file-explained-in-detail
+
+

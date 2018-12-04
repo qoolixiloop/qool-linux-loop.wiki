@@ -20,7 +20,7 @@
 >
 > There are also several other Unix command line utilities and languages available to do the same tasks, but with a broader range of use cases. Usually, Grep can apply patterns only to exactly one line, even though with the -z option flag, there is a way around that. In case more complicated search patterns are needed, **AWK**, **SED**, **Perl** or **Python** could be an option, in which one can define `patterns` for blocks of lines.  
 >
-> In case the **encoding** of input or output has to be changed, Grep needs help from Unix utilities like **iconv** or **enca**. At this point, I normally switch to PYTHON, but I am sure, the Unix tools are also perfectly fine.  
+> In case the **encoding** of input or output has to be changed, Grep needs help from Unix utilities like **iconv** or **enca**. At this point, I normally switch to Python, but I am sure, the Unix tools are also perfectly fine.  
 >
 > The next section [GREP in a Nutshell][51] gives a very concise overview about GREP options and Extended Regex rules as well as some examples.  
 >
@@ -38,7 +38,7 @@
 > <summary>📖  please click here to open the tutorial </summary>
 > 📚
 >
-> This tutorial contains three subsections. First, **A.I) Grep explained in a Nutshell**, covering the Grep options list. Second, **A.II) Extended Regex Rules in a Nutshell**, containing the full Extended Regex rule set. And third, **A.III) Grep and Extended Regex Examples**, which contains very good examples, with main focus given to Grep and its options rather than the Regex patterns. If you are also interested in examples covering Regex Patterns, you might also want to visit my tutorial [Learning Grep from Example][906]    
+> This tutorial contains three subsections. First, **A.I) Grep explained in a Nutshell**, covering the Grep options list. Second, **A.II) Extended Regex Rules in a Nutshell**, containing the full Extended Regex rule set. And third, **A.III) Grep and Extended Regex Examples**, which contains some useful examples, with main focus given to Grep and its options rather than the Regex patterns. If you are also interested in examples covering Regex Patterns, you might also want to visit my tutorial [Learning Grep from Example][906]    
 >
 > #### A.I) Grep explained in a Nutshell
 > <details>
@@ -427,7 +427,7 @@
 > **Ex.23)** To match no lines  
 >     `grep -E -f /dev/null`  
 >
-> All right, that's it, congratulation! That went really well. We already reached the end of one of the most concise free tutorials about GREP command line utility, that can be found on the internet. After a short break, you probably also want to have a look at the [link section][52] below or even visit one of my other repositories. You can find all the links on the [Home page][902] of this Wiki repository. If you would like to make a donation you can go to the [About Me][53] section or click the Donate Paypal-button. 
+> That's it, congratulation! We already reached the end of one of the most concise free tutorials about GREP command line utility, that can be found on the internet. After a short break, you probably also want to have a look at the [link section][52] below or even visit one of my other repositories. You can find all the links on the [Home page][902] of this Wiki repository. If you would like to make a donation you can go to the [About Me][53] section or click the Donate Paypal-button. 
 >
 > Thank you very much for reading this tutorial. I hope you enjoyed it!
 >
@@ -532,13 +532,16 @@ this repository.
 </p>
 
 ------------------------
-qoolixiloop, 23. Nov. 2018  
+qoolixiloop, 4. Dec. 2018  
 
 
 
 
 [//]: # (links only needed for 'qool-tmux-loop.wiki')
 
+[51]: #-grep-in-a-nutshell
+[52]: #-links
+[53]: #-about-me
 
 [//]: # (github.com links of 'Code: README.md' and 'Wiki: Home.md')
 

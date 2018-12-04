@@ -240,6 +240,9 @@ qoolixiloop, 2. Dec. 2018
 
 [//]: # (links only needed for 'qool-tmux-loop.wiki')
 
+[51]: #-the-bash-script
+[52]: #-links
+[53]: #-about-me
 
 [//]: # (github.com links of 'Code: README.md' and 'Wiki: Home.md')
 
