@@ -204,7 +204,6 @@
 > Thank you very much for using this Regex Cheet-Sheet. I hope you enjoyed it!
 >
 > </details>
->
 
 
 ### 🌎 Links

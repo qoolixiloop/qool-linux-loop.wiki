@@ -338,94 +338,114 @@
 > <summary>📖  please open the regex example nutshell </summary>
 > 📚
 >
+> #### A.III.1) Input Files
+> <details>
+> <summary>📖  please open the regex example nutshell </summary>
+> 📚
+>
 > filename | content
 > :----------| :-----------
 > foo/car.txt | ```1.) tesla some text\n 2.) fiat 500 some text\n 3.) tesla some text fiat 500\n 4.)some cool text\n 5.) some cool text\n 6.) tesla some text fiat 500\n```  
 > foo/dar.txt | ```1.) spanish some text\n 2.) dar some text\n 3.) spanish some text give\n 4.) some cool text\n 5.) some cool text\n 6.) spanish some text give\n```   
 > foo/bar/ear.txt |  ```1.) hear some text\n 2.) tear some text\n 3.) hear some text tear\n 4.) some cool text\n 5.) some cool text\n 6.) hear some text tear\n```  
+> 📚
+> </details>
 >
-> **Ex.1)** Find all lines in file `./foo/dar.txt` that contain ‘spanish’ or ‘give’.  
+> #### A.III.2) Bash Script to run Grep Examples
+> <details>
+> <summary>📖  please open the regex example nutshell </summary>
+> 📚
+>
+> ![grep bash example script][1] 
+>
+> 📚
+> </details>
+>
+> #### A.III.3)
+> <details>
+> <summary>📖  please open the regex example nutshell </summary>
+> 📚
+>
+> **Ex.1)** Find all lines in file `./foo/dar.txt` that contain 'spanish' or 'give'.  
 >      $ grep -E 'spanish | give' ./foo/dar.txt  
 >
-> **Ex.2)** Find all lines that contain both ‘spanish’ and ‘give’.  
+> **Ex.2)** Find all lines in file `./foo/dar.txt `that contain both 'spanish' and 'give'.  
 >      $ grep -E 'spanish' ./foo/dar.txt | grep 'give'  
 >
-> **Ex.3)** Search in both standard input and in files.  
+> **Ex.3)** Search in both standard input '-' and in file `./foo/dar.txt`.  
 >      $ cat ./foo/car.txt | grep -E 'cool' - ./foo/dar.txt  
 >
-> **Ex.4)** Match across lines  
-> a) transform the input before giving it to ‘grep’  
-> b) turn to ‘awk’, ‘sed’, ‘perl’, or many other utilities that are designed to operate across lines.  
-> c) use options `-z` to match newlines in the input.  
->      printf 'text\nsome' | grep -E -z 'text[[:space:]]\+some'  
+> **Ex.4)** Match across lines:  
+> a) transform the input before giving it to 'Grep'.  
+> b) turn to ‘AWK’, ‘SED’, ‘PERL’, or many other utilities that are designed to operate across lines.  
+> c) use option `-z` to match newlines in the input. -E and -z does not work,
+> what would suggest, that it only works with Basic GNU Grep. 
+>      $ printf 'foo\nbar\n' | grep -E -z 'foo[[:space:]]\+bar'  
+>      $ printf 'foo bla\nbla bar\n' | grep -z 'foo.*[[:space:]]\+.*bar'  
 >
-> **Ex.5)** Lists all `txt` files in the current directory whose contents mention ‘cool’.  
->      grep -E -l 'cool' *.txt
+> **Ex.5)** List all `txt` files in `./foo/*.txt` whose contents mention ‘cool’. Do not check its subdirectories.  
+>      $ grep -E -l 'cool' ./foo/*.txt
 >
-> **Ex.6)** Search for ‘cool’ in all files under directory ./foo  
->      grep -E -r 'cool' ./foo
+> **Ex.6)** Search for ‘cool’ in all files in directory `./foo` and its subdirectories, because of the `-r` option.  
+>      $ grep -E -r 'cool' ./foo
 >
-> **Ex.7)** The following command searches only `txt` files. `-print0` prints fullnames with newline. `-0` option means, that input items are terminated by newline. `-r` option says, that standard input only should be processed, if it contains any non blanks.  
->      find ./foo -name '*.txt' -print0 | xargs -0r grep -E -H 'cool'
+> **Ex.7)** Search only `txt` files in directory `./foo` and it's subdirectories. `-print0` prints fullnames with newline. `-0` option means, that input items are terminated by newline. `-r` option says, that standard input only should be processed, if it contains any non blanks.  
+>      $ find ./foo -name '*.txt' -print0 | xargs -0r grep -E -H 'cool'
 >
-> **Ex.8)**  differs from the command below, which merely looks for ‘cool’ in all files in the current directory, whose names end in ‘.txt’.  
->      grep -E -H 'cool' *.txt  
+> **Ex.8)** Look for ‘cool’ in all files in `./foo`, whose names end in ‘.txt’.  Do not check subdirectories.
+>      $ grep -E 'cool' ./foo/*.txt  
 >
-> **Ex.9)** The ‘find ...’ command line above is more similar to the command:  
->      grep -E -rH --include='*.md' 'cool' /home/foo/bar  
+> **Ex.9)** Same as Ex.7. Search only `txt` files in directory `./foo` and its subdirectories, because of the `-r` option.  
+>      $ grep -E -r --include='*.txt' 'cool' ./foo  
 >
-> **Ex.10)** searches for all lines matching ‘--co op--’.  Without ‘-e’,
-> ‘grep’ would attempt to parse ‘--co op--’ as a list of options.  
->      grep -E -e '--co op--' *  
+> **Ex.10)** Search for all lines matching ‘--co op--’.  Without ‘-e’, ‘grep’ would attempt to parse ‘--co op--’ as a list of options. Shellcheck will warn anyway.  
+>      $ grep -E -e '--co op--' *  
 >
-> **Ex.11)** searches only for instances of ‘pool’ that are entire words; it
-> does not match ‘swimmingpool’.  
->      grep -E -w 'pool' *  
+> **Ex.11)** Search only for instances of ‘pool’ that are entire words; it does not match ‘swimmingpool’.  
+>      $ grep -E -w 'pool' *  
 >
-> **Ex.12)** For more control, use ‘\<’ and ‘\>’ to
-> match the start and end of words.  For example:
-> searches only for words ending in ‘pool’, so it matches the word
-> ‘swimmingpool’.  
->      grep -E 'pool\>' *  
+> **Ex.12)** For more control, use ‘\<’ and ‘\>’ to match the start and end of words.  For example: searches only for words ending in ‘pool’, so it matches the word ‘swimmingpool’.  
+>      $ grep -E 'pool\>' *  
 >
-> **Ex.13)** prints two lines of context around each matching line.
->      grep -E -C 2 'cool' *  
+> **Ex.13)** Print one line of context around each matching line.
+>      $ grep -E -C 1 'cool' *  
 >
-> **Ex.14)** print the name of the file?
->      grep -E -H 'cool' /home/foo/bar  
->      grep -E 'cool' /home/foo/bar /dev/null  
+> **Ex.14)** Print also the name of the file for each match, with the -H flag or by reading the null device as second file.  
+>      $ grep -E -H 'cool' ./foo/car.txt  
+>      $ grep -E 'cool' ./foo/car.txt /dev/null  
 >
-> **Ex.15)** do not print the ‘ps’ output line for ‘grep’.  
->      ps -ef | grep -E '[c]ron'  
+> **Ex.15)** Do not print the ‘ps’ output line for ‘grep’, by using `c` as an operator within a class instead of a literal `c`.  
+>      $ ps -ef | grep -E '[c]ron'  
 >
-> **Ex.16)** express palindromes by using back-references. a palindrome
-> of 5 characters, that matches the word “radar” or “civic.”
->     grep -E  -w -e '(.)(.).\2\1' file  
+> **Ex.16)** Express palindromes by using back-references. A palindrome of 5 characters, that matches the word “topot” or “zipiz.”
+>      $ grep -E  -w -e '(.)(.).\2\1' file  
 >
 > **Ex.17)** This gives no output. The second alternate in this example can only match if the first alternate has matched.
->      echo 'ba' | grep -E '(a)\1|b\1'  
+>      $ echo 'ja' | grep -E '(a)\1|j\1'  
 >
-> **Ex.18)** lists the names of all files containing one or more
-> lines that do not match.  
->      grep -E -lv 'cool' /home/foo/bar  
+> **Ex.18)** lists the names of all files containing one or more lines that do NOT match, with the `-lv` options.  
+>      $ grep -E -lv 'cool' ./foo/*  
 >
-> **Ex.19)** To list the names of all files that contain no matching lines, use the ‘-L’ option.  
->      grep -E -Lv 'cool' /home/foo/bar   
+> **Ex.19)** To list the names of all files that contain NO matching lines, use the ‘-L’ options.  
+>      $ grep -E -L 'cool' ./foo/*   
 >
-> **Ex.20)** match every input line  
->      grep -E ''   
->      grep -E ‘^’   
->      grep -E ‘$’   
->      grep -E ‘.*’  
+> **Ex.20)** To list the names of all files that contain ALL matching lines, use the ‘-Lv’ options.  
+>      $ grep -E -Lv 'cool' ./foo/*   
 >
-> **Ex.21)** match empty lines  
->     grep -E ‘^$’.  
+> **Ex.21)** match every input line  
+>      $ grep -E ''   
+>      $ grep -E ‘^’   
+>      $ grep -E ‘$’   
+>      $ grep -E ‘.*’  
 >
-> **Ex.22)** To match blank lines  
->     grep -E ‘^[[:blank:]]*$’`  
+> **Ex.22)** Match empty lines. But only one last empty line is for some reason not matched as an empty line.  
+>      $ grep -E ‘^$’  
 >
-> **Ex.23)** To match no lines  
->     `grep -E -f /dev/null`  
+> **Ex.23)** Only match blank lines, meaning either empty ones or filled only with tab or space character(s). The `-n` option also prints the line number.  
+>      $ grep -E ‘^[[:blank:]]*$’  
+>
+> **Ex.24)** To match no lines. The option `-f SCRIPT` expect a script with Regex pattern. The null device does never return anything.  
+>      $ grep -E -f /dev/null  
 >
 > That's it, congratulation! We already reached the end of one of the most concise free tutorials about GREP command line utility, that can be found on the internet. After a short break, you probably also want to have a look at the [link section][52] below or even visit one of my other repositories. You can find all the links on the [Home page][902] of this Wiki repository. If you would like to make a donation you can go to the [About Me][53] section or click the Donate Paypal-button. 
 >
@@ -436,17 +456,171 @@
 >
 > 📚
 > </details>
+>
+> 📚
+> </details>
 > 
-> ### B) The Grep Examples Scripts
+> ### B) The Grep Examples Script
 >
 > <details>
-> <summary>📖  C) show me both scripts in text form </summary>
+> <summary>📖  C) show me the script in text form </summary>
 > 📚
 >
 > ```Bash
-> ```
->
-> ```Bash
+> #!/bin/bash
+> 
+> # Bash Script for: Linux Wiki; grep-in-a-nushell.md
+> # Author: Roland Benz
+> # Date: 4. Dec. 2018
+> # Which task to run? 
+> #   Start script as follows, '?' as a placeholder 1-24: 
+> #      $ EX=? ./filename.sh
+> # ----------------------------------------------------------------------------
+> 
+> main() {
+>   
+>   # assign global variable
+>   local ex="$EX"
+> 
+>   #Ex.1)
+>   if [[ "$ex" -eq 1  ]]; then 
+>     echo "Ex.1"
+>     grep -E --color 'spanish | give' ./foo/dar.txt
+>   fi  
+>   #Ex.2)
+>   if [[ "$ex" -eq 2  ]]; then 
+>     echo "Ex.2"
+>     grep -E --color 'spanish' ./foo/dar.txt | grep 'give'
+>   fi  
+>   #Ex.3)
+>   if [[ "$ex" -eq 3  ]]; then 
+>     echo "Ex.3"
+>     #shellcheck disable=2002
+>     cat ./foo/car.txt | grep -E --color 'cool' - ./foo/dar.txt  
+>   fi  
+>   #Ex.4)
+>   if [[ "$ex" -eq 4  ]]; then 
+>     echo "Ex.4.a"
+>     printf 'foo bla\nbla bar\n' | grep -E --color -z 'foo.*[[:space:]]\+.*bar'
+>     echo "Ex.4.b"
+>     printf 'foo bla\nbla bar\n' | grep --color -z 'foo.*[[:space:]]\+.*bar'
+>   fi  
+>   #Ex.5)
+>   if [[ "$ex" -eq 5  ]]; then 
+>     echo "Ex.5"
+>     grep -E --color -l 'cool' ./foo/*.txt
+>   fi  
+>   #Ex.6)
+>   if [[ "$ex" -eq 6  ]]; then 
+>     echo "Ex.6"
+>     grep -E --color -r 'cool' ./foo
+>   fi  
+>   #Ex.7)
+>   if [[ "$ex" -eq 7  ]]; then 
+>     echo "Ex.7"
+>     find ./foo -name '*.txt' -print0 | xargs -0r grep -E --color -H 'cool'
+>   fi  
+>   #Ex.8)
+>   if [[ "$ex" -eq 8  ]]; then 
+>     echo "Ex.8"
+>     grep -E --color -H 'cool' ./foo/*.txt
+>   fi  
+>   #Ex.9)
+>   if [[ "$ex" -eq 9  ]]; then 
+>     echo "Ex.9"
+>     grep -E --color -r --include='*.txt' 'cool' ./foo
+>   fi  
+>   #Ex.10)
+>   if [[ "$ex" -eq 10 ]]; then 
+>     echo "Ex.10"
+>     #shellcheck disable=2062
+>     grep -E --color -r -e '--co op--' ./foo
+>   fi  
+>   #Ex.11)
+>   if [[ "$ex" -eq 11 ]]; then 
+>     echo "Ex.11"
+>     grep -E --color -r -w 'pool' ./foo
+>   fi  
+>   #Ex.12)
+>   if [[ "$ex" -eq 12 ]]; then 
+>     echo "Ex.12"
+>     grep -E --color -r 'pool\>' ./foo
+>   fi  
+>   #Ex.13)
+>   if [[ "$ex" -eq 13 ]]; then 
+>     echo "Ex.13"
+>     grep -E --color -C 1 '500' ./foo/*
+>   fi  
+>   #Ex.14)
+>   if [[ "$ex" -eq 14 ]]; then 
+>     echo "Ex.14.a"
+>     grep -E --color -H 'cool' ./foo/car.txt  
+>     echo "Ex.14.b"
+>     grep -E --color 'cool' ./foo/car.txt /dev/null  
+>   fi  
+>   #Ex.15)
+>   if [[ "$ex" -eq 15 ]]; then 
+>     echo "Ex.15.a"
+>     #shellcheck disable=2009
+>     ps -ef | grep -E --color '[c]ron'
+>     echo "Ex.15.b"
+>     pgrep -al 'cron'
+>   fi  
+>   #Ex.16)
+>   if [[ "$ex" -eq 16 ]]; then 
+>     echo "Ex.16"
+>     grep -E --color -r -w -e '(.)(.).\2\1' ./foo
+>   fi  
+>   #Ex.17)
+>   if [[ "$ex" -eq 17 ]]; then 
+>     echo "Ex.17"
+>     echo 'ja' | grep -E --color '(a)\1|j\1'
+>   fi  
+>   #Ex.18)
+>   if [[ "$ex" -eq 18 ]]; then 
+>     echo "Ex.18"
+>     grep -E --color -r -lv 'cool' ./foo
+>   fi  
+>   #Ex.19)
+>   if [[ "$ex" -eq 19 ]]; then 
+>     echo "Ex.19"
+>     grep -E --color -r -L 'cool' ./foo
+>   fi  
+>   #Ex.20)
+>   if [[ "$ex" -eq 20 ]]; then 
+>     echo "Ex.20"
+>     grep -E --color -r -Lv 'cool' ./foo
+>   fi  
+>   #Ex.21)
+>   if [[ "$ex" -eq 21 ]]; then 
+>     echo "Ex.21.a"
+>     grep -E --color '' ./foo/car.txt
+>     echo "Ex.21.b"
+>     grep -E --color '^' ./foo/car.txt
+>     echo "Ex.21.c"
+>     grep -E --color '$' ./foo/car.txt
+>     echo "Ex.21.d"
+>     #shellcheck disable=2063
+>     grep -E --color '.*' ./foo/car.txt  
+>   fi  
+>   #Ex.22)
+>   if [[ "$ex" -eq 22 ]]; then 
+>     echo "Ex.22"
+>     grep -E --color -r '^$' ./foo
+>   fi  
+>   #Ex.23)
+>   if [[ "$ex" -eq 23 ]]; then 
+>     echo "Ex.23"
+>     grep -E --color -r -n '^[[:blank:]]*$' ./foo
+>   fi  
+>   #Ex.24)
+>   if [[ "$ex" -eq 24 ]]; then 
+>     echo "Ex.24"
+>     grep -E --color -r -f /dev/null ./foo
+>   fi  
+> }
+> main "$EX"
+> # ----------------------------------------------------------------------------
 > ```
 >
 > 📚
@@ -539,9 +713,11 @@ qoolixiloop, 4. Dec. 2018
 
 [//]: # (links only needed for 'qool-tmux-loop.wiki')
 
+[1]: pictures/bash_grep_example_script.png
 [51]: #-grep-in-a-nutshell
 [52]: #-links
 [53]: #-about-me
+
 
 [//]: # (github.com links of 'Code: README.md' and 'Wiki: Home.md')
 

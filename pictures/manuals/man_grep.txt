@@ -127,36 +127,22 @@ PERL REGEX
 (?!…) Negative lookahead; (?!theatre)the\w+ theme
 (?<!…) Negative lookbehind; \w{3}(?<!mon)ster finster
 
-
-
-
-
-
-
 EXAMPLES
-
-
-
    lists the names of all C files in the current directory whose
    contents mention ‘main’.
         grep -l 'main' *.c
 
-
-
    searches for ‘hello’ in all files under the ‘/home/gigi’ directory.
         grep -r 'hello' /home/gigi
-
 
    For more control over which files are searched, use ‘find’, ‘grep’,
    and ‘xargs’.  For example, the following command searches only C
    files:
         find /home/gigi -name '*.c' -print0 | xargs -0r grep -H 'hello'
 
-
    This differs from the command which merely looks for ‘hello’ in all files in the current
    directory whose names end in ‘.c’.  
         grep -H 'hello' *.c
-
 
    The ‘find ...’ command line
    above is more similar to the command:
@@ -165,7 +151,6 @@ EXAMPLES
    searches for all lines matching ‘--cut here--’.  Without ‘-e’,
    ‘grep’ would attempt to parse ‘--cut here--’ as a list of options.
         grep -e '--cut here--' *
-
 
    searches only for instances of ‘hello’ that are entire words; it
    does not match ‘Othello’. 
@@ -177,20 +162,16 @@ EXAMPLES
    ‘Othello’.
         grep 'hello\>' *
 
-
    prints two lines of context around each matching line.
         grep -C 2 'hello' *
-
 
    print the name of the file?
    /etc/passwd:eli:x:2098:1000:Eli Smith:/home/eli:/bin/bash
         grep -H 'eli' /etc/passwd
         grep 'eli' /etc/passwd /dev/null
-
         
    do not print the ‘ps’ output line for ‘grep’.  
         ps -ef | grep '[c]ron'
-
 
    lists the names of all files containing one or more
    lines that do not match.
@@ -199,8 +180,6 @@ EXAMPLES
    To list the names of all files that
    contain no matching lines, use the ‘-L’ option.
         ‘grep -Lv’ 
-
-
 
    finds all lines that contain ‘paul’ or ‘peter’.
         grep 'paul | peter' /etc/motd
@@ -220,66 +199,23 @@ EXAMPLES
    To match no lines
        grep -f /dev/null.
 
-12. How can I search in both standard input and in files?
+  search in both standard input and in files?
+       cat /etc/passwd | grep 'alain' - /etc/motd
 
-   Use the special file name ‘-’:
-
-        cat /etc/passwd | grep 'alain' - /etc/motd
-
-13. How to express palindromes in a regular expression?
-
-   It can be done by using back-references; for example, a palindrome
-   of 4 characters can be written with a BRE:
-
-        grep -w -e '\(.\)\(.\).\2\1' file
-
+  express palindromes by using back-references. a palindrome
+   of 4 characters
    It matches the word “radar” or “civic.”
-
-   Guglielmo Bondioni proposed a single RE that finds all palindromes
-   up to 19 characters long using 9 subexpressions and
-   9 back-references:
-
-        grep -E -e '^(.?)(.?)(.?)(.?)(.?)(.?)(.?)(.?)(.?).?\9\8\7\6\5\4\3\2\1$' file
-
-   Note this is done by using GNU ERE extensions; it might not be
-   portable to other implementations of ‘grep’.
-
-14. Why is this back-reference failing?
-
-        echo 'ba' | grep -E '(a)\1|b\1'
+       grep  -w -e '(.)(.).\2\1' file
 
    This gives no output, because the first alternate ‘(a)\1’ does not
    match, as there is no ‘aa’ in the input, so the ‘\1’ in the second
    alternate has nothing to refer back to, meaning it will never match
    anything.  (The second alternate in this example can only match if
    the first alternate has matched—making the second one superfluous.)
+        echo 'ba' | grep -E '(a)\1|b\1'
 
-15. How can I match across lines?
-
-   Standard grep cannot do this, as it is fundamentally line-based.
-   Therefore, merely using the ‘[:space:]’ character class does not
-   match newlines in the way you might expect.
-
-   With the GNU ‘grep’ option ‘-z’ (‘--null-data’), each input and
-   output “line” is null-terminated; *note Other Options::.  Thus, you
-   can match newlines in the input, but typically if there is a match
-   the entire input is output, so this usage is often combined with
-   output-suppressing options like ‘-q’, e.g.:
-
+  match across lines?
+   - transform the input before giving it to ‘grep’
+   - turn to ‘awk’, ‘sed’, ‘perl’, or many other utilities that are designed to operate across lines.
+   - use options -z to match newlines in the input, and -q to suppress output
         printf 'foo\nbar\n' | grep -z -q 'foo[[:space:]]\+bar'
-
-   If this does not suffice, you can transform the input before giving
-   it to ‘grep’, or turn to ‘awk’, ‘sed’, ‘perl’, or many other
-   utilities that are designed to operate across lines.
-
-16. What do ‘grep’, ‘fgrep’, and ‘egrep’ stand for?
-
-   The name ‘grep’ comes from the way line editing was done on Unix.
-   For example, ‘ed’ uses the following syntax to print a list of
-   matching lines on the screen:
-
-        global/regular expression/print
-        g/re/p
-
-   ‘fgrep’ stands for Fixed ‘grep’; ‘egrep’ stands for Extended
-   ‘grep’.
