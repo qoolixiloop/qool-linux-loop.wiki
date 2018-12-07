@@ -2,12 +2,58 @@
 <h2 align="center"> How to use the 'CUT' Command-Line-Utility efficiently  </h2>
 coming soon
 
+### 💖 Welcome Dear Friend!  
+> You are visiting the qoolixiloop **Linux Wiki**. Please read on, if you like to find out, how you can profit from it.  
+> Enjoy!  
+> :sparkles:
 
 
+### ⏳ TL;DR 
+> Usually, CUT is only one of many command line utilities Linux professionals use. Especially, if only used from time to time, switching to it again is easy, if one either has an eidetic memory or a good **Grep Tutorial** at one's fingertips.  
+>
+> <details>
+> <summary> 📖  show more about the content of this site </summary>
+> ⏳
+>
+> CUT as its name might suggest, cuts out text in a file. But unlike HEAD, TAIL or SED it cannot cut lines, i.e., cut horizontally, but columns, i.e. cut vertically. Even though Unix tools or languages like **Bash**, **AWK**, **Perl** or **Python** are able to do the same, CUT is still useful because it's simple to use and to remember. 
+>
+> The next section [CUT in a Nutshell][51] explains it's three main options each followed by one or more simple examples.  
+>
+> ⏳
+>
+> </details>
 
 
+### 📚 CUT in a Nutshell
 
-
+#### Usage/Synopsis
+> CUT OPTIONS [INPUTFILES]  
+> OPTION: `-b`, `-c`, or `-d -f` mixing them not allowed. `-d` must be a single character. Meaning is explained in next subsection  
+> INPUTFILES: none given or `-` means reading from STDIN  
+> Output goes to STDOUT, if no redirection `>` to an output file are used   
+>
+#### Three useful options 
+> The three main options are `-b`, `-c`, and `-d -f`. The option `-b` cuts bytes and option `-c` cuts characters. Now, what's exactly the difference? Well, as long as English is used with its ASCII characters, we do not have to care about the difference in meaning. Even if our text is UTF8 encoded we do not have to care, because the UTF8 table is identical with the ASCII table for all ASCII characters. But for any other language we will have to be careful. Characters like é, è, à, ü, ä no longer have one byte but two, and asian characters e.g. might even be encoded with three or four bytes. But even then, as long as we want to cut, what we see and can count, we will use -c. This means our use cases are reduced to options `-c` and `-d -f`. `-d` and `-f` are used together. `d` is the delimiter and `-f`  is the field. E.g. in a csv file our delimiter will be the comma and a field is the text between two commas.  
+>
+#### Examples
+inputFile.txt
+123,456,abcd,efgh ijk lmnop
+123,4567,abc,defg hijk lmno
+#####Ex 1:
+$ cut -c 4-7,13-17
+Output 
+,456,efg
+,456,defg
+#####Ex 2:
+$ cut -f 1,3 -d ","
+Output
+123,abce
+123,abc
+#####Ex 3:
+$ cut -f 2-3 -d " "
+Output
+ijk lmop
+hijk lmno
 
 
 ### 💻 About me
@@ -70,13 +116,14 @@ coming soon
 </p>
 
 ------------------------
-qoolixiloop, 23. Nov. 2018  
+qoolixiloop, 7. Dec. 2018  
 
 
 
 
 [//]: # (links only needed for 'qool-tmux-loop.wiki')
 
+[51]:  #-cut-in-a-nutshell
 
 [//]: # (github.com links of 'Code: README.md' and 'Wiki: Home.md')
 
