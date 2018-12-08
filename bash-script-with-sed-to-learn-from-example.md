@@ -21,7 +21,7 @@
 > <summary> 📖  show me the reason why </summary>
 > ⏳
 >
-> The next section [The Bash Template][51] follows these rules and additionally provides many useful helper- or template function, which I termed **framework functions**.  
+> The next section [The SED Wrapper with Test Script][51] .  
 >
 > ⏳
 > </details>
