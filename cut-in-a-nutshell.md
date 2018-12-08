@@ -9,15 +9,15 @@ coming soon
 
 
 ### ⏳ TL;DR 
-> Usually, CUT is only one of many command line utilities Linux professionals use. Especially, if only used from time to time, switching to it again is easy, if one either has an eidetic memory or a good **Grep Tutorial** at one's fingertips.  
+> Usually, CUT is only one of many command line utilities Linux professionals use. Especially, if only used from time to time, switching to it again is easy, if one either has an eidetic memory or a good **CUT Tutorial** at one's fingertips.  
 >
 > <details>
 > <summary> 📖  show more about the content of this site </summary>
 > ⏳
 >
-> CUT as its name might suggest, cuts out text in a file. But unlike HEAD, TAIL or SED it cannot cut lines, i.e., cut horizontally, but columns, i.e. cut vertically. Even though Unix tools or languages like **Bash**, **AWK**, **Perl** or **Python** are able to do the same, CUT is still useful because it's simple to use and to remember. 
+> CUT as its name might suggest, cuts out text in a file. But unlike HEAD, TAIL or SED it cannot cut lines, i.e., cut horizontally, but columns, i.e. cut vertically. Even though Unix tools or languages like **Bash**, **AWK**, **Perl** or **Python** are able to do the same, CUT is still useful, because it's simple to use. 
 >
-> The next section [CUT in a Nutshell][51] explains it's three main options each followed by one or more simple examples.  
+> The next section [CUT in a Nutshell][51] explains it's two main options each followed by one or two simple examples. And there is a subsection explaining the distinction between the options `-c` and `-b`, and giving some useful background information about Unicode code points and UTF-8 encodings.  
 >
 > ⏳
 >
@@ -25,36 +25,91 @@ coming soon
 
 
 ### 📚 CUT in a Nutshell
-
-#### Usage/Synopsis
-> CUT OPTIONS [INPUTFILES]  
-> OPTION: `-b`, `-c`, or `-d -f` mixing them not allowed. `-d` must be a single character. Meaning is explained in next subsection  
-> INPUTFILES: none given or `-` means reading from STDIN  
-> Output goes to STDOUT, if no redirection `>` to an output file are used   
+> <summary> 📖  show more about the content of this site </summary>
+> 📚
 >
-#### Three useful options 
-> The three main options are `-b`, `-c`, and `-d -f`. The option `-b` cuts bytes and option `-c` cuts characters. Now, what's exactly the difference? Well, as long as English is used with its ASCII characters, we do not have to care about the difference in meaning. Even if our text is UTF8 encoded we do not have to care, because the UTF8 table is identical with the ASCII table for all ASCII characters. But for any other language we will have to be careful. Characters like é, è, à, ü, ä no longer have one byte but two, and asian characters e.g. might even be encoded with three or four bytes. But even then, as long as we want to cut, what we see and can count, we will use -c. This means our use cases are reduced to options `-c` and `-d -f`. `-d` and `-f` are used together. `d` is the delimiter and `-f`  is the field. E.g. in a csv file our delimiter will be the comma and a field is the text between two commas.  
+> #### Usage/Synopsis
+> <summary> 📖  show more about the content of this site </summary>
+> 📚
 >
-#### Examples
-inputFile.txt
-123,456,abcd,efgh ijk lmnop
-123,4567,abc,defg hijk lmno
-#####Ex 1:
-$ cut -c 4-7,13-17
-Output 
-,456,efg
-,456,defg
-#####Ex 2:
-$ cut -f 1,3 -d ","
-Output
-123,abce
-123,abc
-#####Ex 3:
-$ cut -f 2-3 -d " "
-Output
-ijk lmop
-hijk lmno
+> CUT OPTION [INPUTFILES]  
+> 
+> **OPTION**  
+> One of the following, mixing them is not allowed. 
+> `-b LIST`  
+> `-c LIST`  
+> `-d DELIMITER -f LIST`, `DELIMITER` must be a single character.  
+> For explanations see next subsection.  
+>
+> **INPUTFILES**  
+> If none given or `-` means reading from standard input, STDIN.  
+> 
+> Output goes to standard output, STDOUT, if no redirection `>` to an output file is used.  
+> 
+> </details>
+>
+> #### Two useful options 
+> <summary> 📖  show more about the content of this site </summary>
+> 📚
+>
+> As mentioned in the introduction, CUT reads a file as input and cuts text vertically through all lines of the file. The three main options as shown in the synopsis above are `-b`, `-c`, and `-d -f`. The option `-b` cuts bytes, and option `-c` cuts characters. The options `-d` and `-f` are used together. `d` is the delimiter and `-f`  is the field. E.g. in a csv file our delimiter would be the comma and a field would be the text between two commas.  
+>
+> You may wonder, what exactly is meant by bytes and where the difference lies between bytes and characters. The main point here is, that only 256 characters can be encoded by one Byte. UTF-8, the dominant encoding in the world wide web today uses between one and four Bytes to encode the Unicode character set, which covers over 130'000 characters and symbols. And because this is actually a nice cue to lecture about some useful concepts, I added a little subsection [all you need to know about Unicode code points and UTF-encoding][50]
+>
+> 📚
+> </details>
+> #### CUT Examples
+> <summary> 📖  show more about the content of this site </summary>
+> 📚
+>
+> inputFile.txt  
+> 123,456,abcd,efgh ijk lmnop  
+> 123,4567,abc,defg hijk lmno  
+>
+> ##### Ex 1:
+> $ cut -c 4-7,13-17  
+>
+> Output:  
+> ,456,efg  
+> ,456,defg  
+>
+> ##### Ex 2:
+> $ cut -f 1,3 -d ","  
+>
+> Output:  
+> 123,abce  
+> 123,abc  
+>
+> ##### Ex 3:
+> $ cut -f 2-3 -d " "  
+> 
+> Output:  
+> ijk lmop  
+> hijk lmno  
+>
+> 📚
+> </details>
+>
+> 📚
+> </details>
 
+> ### 📚 All you need to know about Unicode code points and UTF-8 encoding
+> <summary> 📖  show more about the content of this site </summary>
+> 📚
+>
+> In the old days, like 25 years ago, a discussion about character sets would have started with terms like ASCII, ANSI or DBCS and people complaining about the whole mess. Nowadays, we are lucky and can start directly with the terms Unicode and UTF-8 and a few sentences will suffice to understand everything, that one needs to know.  
+>
+> The text you are reading now, is stored in memory and can be interpreted as a sequence of zeros and ones. You most certainly didn't hear that truth for the first time, but now it gets interesting. When loading the text, your text processing programm, gets this sequence of zeros and ones, makes a guess about its encoding and decides that the author of the text stored it with a UTF-8 encoding. You can think of UTF-8 as a table, which can be used to map back and forth the sequence of zeros and ones into numbers between zero and 1'114'112. This is exactly the range of possible Unicode numbers, called `code points`. Your text processing program reads e.g. the binary sequence from memory `0100 1000 0110 0101 0110 1100 0110 1100 0110 1111` looks up the UTF-8 table and writes `48 65 6C 6C 6F`, which is hexadecimal (and stands for the decimal numbers `72 101 108 108 111`). For the one byte ASCII characters, UTF-8 can just add `U+00` in front of each number to get the Unicode sequence, which becomes `U+0048 U+0065 U+006C U+006C U+006F`.  
+>
+> Unicode itself can again be thought of as one big table with those ominous 1'114'112 rows and two columns. The first column holds `U+` and the row numbers in hexadecimal and the second column descriptions or representations of characters. In its newest version the table is filled with 137'439 character representations of scripts, symbols, even emojis. After the tranformation from binary code into Unicode numbers by UTF-8, your text processing programm now has this sequence of Unicode numbers, takes the Unicode table, and maps the numbers to characters. So it reads for example the sequence of numbers `U+0048 U+0065 U+006C U+006C U+006F`, looks up the numbers in the Unicode table and writes `Hello`.  
+>
+> You can try it out yourself: Type `Shift-Ctrl-u 0048 Enter-Key`, and you should see an `H`. Try `Shift-Ctrl-u 1F320 Enter-Key`, and you should see a shooting star `🌠`. The Unicode for `H` is `U+0048` and for the shooting star `U+1F320`. The UTF-8 encoding for `H` is hexadecimal `48` and for the shooting star hexadecimal `F0 9F 8C A0`. The decimal number for `H` is `72` and the decimal number for the shooting star is `127776`. This shows indirectly, why e.g. over 92% of websites use UTF-8 encoding for Unicode code points. Frequently used characters only use 1 byte of memory space, while less frequently used characters, like the shooting star, use 4 bytes of memory space. Other encodings like UTF-16 or UTF-32 use fixed two or four bytes for each character. So, in UTF-32 the `H` is stored in memory as `00000000000000000000000000000048`, which is obviously the optimal standard for those, who sell storage space, but certainly not for those, who have to pay for it.  
+>
+> Even though, this should already be enough to pass your doctorate at MIT, let's go the extra mile and discuss, what your text processing program does, before it actually writes and `H` or shows the shooting star `🌠`. Because the Unicode standard does not try to enforce any rendering rules, but only gives a general description of the character, symbol or emoji, this task is delegated to your software. That means, that your text processing program, now checks the default font, font size and font color and maybe even has its own nice shooting star, which could be the reason, why you payed a lot of money for it.  
+>
+> 📚
+> </details>
+>
 
 ### 💻 About me
 > My name is Roland Benz, I live in Zurich, Switzerland and decided spontaneously to dedicate my time and knowledge to some projects on GitHub. By clicking the button below you will get all the necessary information with respect to hiring and donations.
@@ -123,7 +178,9 @@ qoolixiloop, 7. Dec. 2018
 
 [//]: # (links only needed for 'qool-tmux-loop.wiki')
 
-[51]:  #-cut-in-a-nutshell
+[50]: #-all-you-need-to-know-about-unicode-code-points-and-utf-8-encoding  
+[51]: #-cut-in-a-nutshell
+
 
 [//]: # (github.com links of 'Code: README.md' and 'Wiki: Home.md')
 
