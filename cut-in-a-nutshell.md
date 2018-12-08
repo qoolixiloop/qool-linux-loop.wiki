@@ -15,9 +15,9 @@ coming soon
 > <summary> 📖  show more about the content of this site </summary>
 > ⏳
 >
-> CUT as its name might suggest, cuts out text in a file. But unlike HEAD, TAIL or SED it cannot cut lines, i.e., cut horizontally, but columns, i.e. cut vertically. Even though Unix tools or languages like **Bash**, **AWK**, **Perl** or **Python** are able to do the same, CUT is still useful, because it's simple to use. 
+> CUT as its name might suggest, cuts out text in a file. But unlike HEAD, TAIL or SED it does not cut lines, but columns, i.e. it cuts vertically. Even though Unix tools or languages like **Bash**, **AWK**, **Perl** or **Python** are able to do the same, CUT is still useful, because it's simple to use. 
 >
-> The next section [CUT in a Nutshell][51] explains it's two main options each followed by one or two simple examples. And there is a subsection explaining the distinction between the options `-c` and `-b`, and giving some useful background information about Unicode code points and UTF-8 encodings.  
+> The next section [CUT in a Nutshell][51] explains its two main options each followed by one or two simple examples. I also added a separate section explaining the distinction between the options `-c` and `-b`, in which I give some useful background information [about Unicode code points and UTF-8 encoding][50].  
 >
 > ⏳
 >
@@ -25,7 +25,7 @@ coming soon
 
 
 ### 📚 CUT in a Nutshell
-> <summary> 📖  show more about the content of this site </summary>
+> <summary> 📖  please click to open the nutshell </summary>
 > 📚
 >
 > #### Usage/Synopsis
@@ -93,23 +93,24 @@ coming soon
 > 📚
 > </details>
 
+
 > ### 📚 All you need to know about Unicode code points and UTF-8 encoding
-> <summary> 📖  show more about the content of this site </summary>
-> 📚
->
 > In the old days, like 25 years ago, a discussion about character sets would have started with terms like ASCII, ANSI or DBCS and people complaining about the whole mess. Nowadays, we are lucky and can start directly with the terms Unicode and UTF-8 and a few sentences will suffice to understand everything, that one needs to know.  
 >
-> The text you are reading now, is stored in memory and can be interpreted as a sequence of zeros and ones. You most certainly didn't hear that truth for the first time, but now it gets interesting. When loading the text, your text processing programm, gets this sequence of zeros and ones, makes a guess about its encoding and decides that the author of the text stored it with a UTF-8 encoding. You can think of UTF-8 as a table, which can be used to map back and forth the sequence of zeros and ones into numbers between zero and 1'114'112. This is exactly the range of possible Unicode numbers, called `code points`. Your text processing program reads e.g. the binary sequence from memory `0100 1000 0110 0101 0110 1100 0110 1100 0110 1111` looks up the UTF-8 table and writes `48 65 6C 6C 6F`, which is hexadecimal (and stands for the decimal numbers `72 101 108 108 111`). For the one byte ASCII characters, UTF-8 can just add `U+00` in front of each number to get the Unicode sequence, which becomes `U+0048 U+0065 U+006C U+006C U+006F`.  
+> <summary> 📖  show me more ...  </summary>
+> 📚
 >
-> Unicode itself can again be thought of as one big table with those ominous 1'114'112 rows and two columns. The first column holds `U+` and the row numbers in hexadecimal and the second column descriptions or representations of characters. In its newest version the table is filled with 137'439 character representations of scripts, symbols, even emojis. After the tranformation from binary code into Unicode numbers by UTF-8, your text processing programm now has this sequence of Unicode numbers, takes the Unicode table, and maps the numbers to characters. So it reads for example the sequence of numbers `U+0048 U+0065 U+006C U+006C U+006F`, looks up the numbers in the Unicode table and writes `Hello`.  
+> The text you are reading now, is stored somewhere in your computer's memory and can be interpreted as a sequence of zeros and ones. This is most certainly not the first time, that you heard that notion, but now it gets interesting. When loading the text, your text processing program, gets this sequence of zeros and ones, makes a guess about its encoding and hopefully decides, that the author of the text stored it with a UTF-8 encoding. You can think of UTF-8 as a table, which can be used to map back and forth the sequence of zeros and ones into numbers between zero and 1'114'112. This is exactly the range of possible Unicode numbers, called `code points`. Your text processing program reads e.g. the binary sequence `0100 1000 0110 0101 0110 1100 0110 1100 0110 1111` from memory, looks up the UTF-8 table and writes `48 65 6C 6C 6F`, which is hexadecimal (and stands for the decimal numbers `72 101 108 108 111`). For the one byte ASCII characters, UTF-8 can just add `U+00` in front of each number to get the Unicode sequence, which becomes `U+0048 U+0065 U+006C U+006C U+006F`.  
+>
+> Unicode itself can again be thought of as one big table with those ominous 1'114'112 rows and two columns. The first column holds `U+` and the row numbers in hexadecimal and the second column descriptions or representations of characters. In its newest version the table is filled with 137'439 character representations of scripts, symbols, even emojis. After the tranformation from binary code into Unicode numbers by UTF-8, your text processing programm now has this sequence of Unicode numbers, takes the Unicode table, and maps the numbers to characters. It reads for example the sequence of numbers from before `U+0048 U+0065 U+006C U+006C U+006F`, looks up the numbers in the Unicode table and writes `Hello`.  
 >
 > You can try it out yourself: Type `Shift-Ctrl-u 0048 Enter-Key`, and you should see an `H`. Try `Shift-Ctrl-u 1F320 Enter-Key`, and you should see a shooting star `🌠`. The Unicode for `H` is `U+0048` and for the shooting star `U+1F320`. The UTF-8 encoding for `H` is hexadecimal `48` and for the shooting star hexadecimal `F0 9F 8C A0`. The decimal number for `H` is `72` and the decimal number for the shooting star is `127776`. This shows indirectly, why e.g. over 92% of websites use UTF-8 encoding for Unicode code points. Frequently used characters only use 1 byte of memory space, while less frequently used characters, like the shooting star, use 4 bytes of memory space. Other encodings like UTF-16 or UTF-32 use fixed two or four bytes for each character. So, in UTF-32 the `H` is stored in memory as `00000000000000000000000000000048`, which is obviously the optimal standard for those, who sell storage space, but certainly not for those, who have to pay for it.  
 >
-> Even though, this should already be enough to pass your doctorate at MIT, let's go the extra mile and discuss, what your text processing program does, before it actually writes and `H` or shows the shooting star `🌠`. Because the Unicode standard does not try to enforce any rendering rules, but only gives a general description of the character, symbol or emoji, this task is delegated to your software. That means, that your text processing program, now checks the default font, font size and font color and maybe even has its own nice shooting star, which could be the reason, why you payed a lot of money for it.  
+> Even though, this should already be enough to pass your doctorate at MIT, let's go the extra mile and discuss, what your text processing program does, before it actually writes and `H` or shows the shooting star `🌠`. Because the Unicode standard does not try to enforce any rendering rules, but only gives a general description of the character, symbol or emoji, this task is delegated to your software. Thit means, that your text processing program, now checks the default font, font size and font color and maybe even has its own nice shooting star, which could be the reason, why you payed a lot of money for it.  
 >
 > 📚
 > </details>
->
+
 
 ### 💻 About me
 > My name is Roland Benz, I live in Zurich, Switzerland and decided spontaneously to dedicate my time and knowledge to some projects on GitHub. By clicking the button below you will get all the necessary information with respect to hiring and donations.
@@ -171,7 +172,7 @@ coming soon
 </p>
 
 ------------------------
-qoolixiloop, 7. Dec. 2018  
+qoolixiloop, 8. Dec. 2018  
 
 
 
