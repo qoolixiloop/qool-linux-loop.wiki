@@ -9,22 +9,15 @@
 
 
 ### ⏳ TL;DR 
-> Usually, SED, AWK and Bash are only three of many more programming languages Linux professionals use. Especially, if only used from time to time, switching to it again is easy, if one either has an eidetic memory or a good **example script** at one's fingertips. For all those not like BBT's Sheldon Cooper, this Wiki page might be a real game changer.  
+> Usually, SED and Bash are only two of many more programming languages Linux professionals use. Especially, if only used from time to time, switching to it again is easy, if one either has an eidetic memory or a good **example script** at one's fingertips..  
 >
 > <details>
 > <summary> 📖  show more about the content of this site </summary>
 > ⏳
 >
-> #### Why should one use an over 40 year old Unix Command Line Utility 
->
-> <details>
-> <summary> 📖  show me the reason why </summary>
-> ⏳
 >
 > The next section [The SED Wrapper with Test Script][51] .  
 >
-> ⏳
-> </details>
 >
 > ⏳
 >
@@ -32,124 +25,711 @@
 
 
 ### 📚 The SED Wrapper with Test Script 
-> This section contains one of my Bash functions, which I use for bigger tasks like building my Markdown webpages on GitHub. I made nice images of the important parts of the scripts and added explanations. There is also a button below which opens the whole code in text form. It allows to make a text search with the Browser's search function.  
->
-> ### A) The Content of the Tutorial
+> This section contains the core one of my Bash functions, which I use for bigger tasks like building my Markdown webpages on GitHub. I made nice images of the important parts of the scripts and added explanations. There is also a button below which opens the whole code in text form. It allows to make a text search with the Browser's search function.  
 >
 > <details>
-> <summary>📖  A) tell me more about the content of the tutorial </summary>
+> <summary>📖  please click to open the tutorial </summary>
 > 📚
 >
-> The first subsection, **SED Wrapper**, shows a nice image of the function `sed_wrapper()` and some general remarks about its usage. However, the main focus lies on the structure of SED itself. An in-depth discussion about the SED wrapper can be found [here][403], where I present my extensive Bash script, which I wrote to automate frequent tasks, while building webpages on GitHub.  
+> ### The Content of the Tutorial
 >
-> The second subsection, **Test Script**, shows a nice image of the function `sed_wrapper_test()`. The purpose is provide all function calls for the `sed_wrapper()` function. how to call the function from within another script or alternatively from command line.  
+> <details>
+> <summary>📖  tell me more about the content of the tutorial ... </summary>
+> 📚
 >
-> And finally, there is also a section below, which contains **the whole code in text form**.  
+> The **first part**, [A) The SED Wrapper Test Script][51], show nice images of the function `sed_wrapper_test()`, whose purpose is, to make all function calls for the `sed_wrapper()` function, which is explaind in the second part. The test script shows, how to call the SED wrapper function from within another script or alternatively from command line.  
 >
-> All images in this sections were made with a Vim Plugin that sends the code to [Carbon.Now.Sh][50] 
+> The **second part**, [B) The SED Wrapper Script][52], shows nice images of the function `sed_wrapper()` and some general remarks about its usage. However, the main focus lies on the structure of SED itself. An in-depth discussion about the SED wrapper can be found [here][403], where I present my extensive Bash script, which I wrote to automate frequent tasks, while building webpages on GitHub.  
+>
+> And finally, there is also a section below, which contains [the SED wrapper and the test script in text form][53].  
+>
+> All images in this sections were made with a Vim Plugin that sends the code to [Carbon.Now.Sh][50].  
 >
 > 📚
 > </details>
 >
-> ### B) The Tutorial
+> ### A) The SED Wrapper Test Script
 >
 > <details>
-> <summary>📖  please click here to open the tutorial </summary>
+> <summary>📖  please click to open the test script </summary>
 > 📚
 >
-> #### B.I) SED explained in a Nutshell
+> #### A.I) Choose Test
 > <details>
 > <summary>📖  show me the framework overview text and image </summary>
 > 📚
 >
-> SED: Usage
->   SED -E sedOptions sedScript <inputfile >outputFile
 >
-> REGEX Extended 
->   1.)  use sedOption -E (set here by default) 
->   2.)  Literal vs Special meaning  of characters and digits
->   2.1) Escape "\" rules of extended Regex:
->          a-z, A-Z, 0-9: all have literal meaning unescaped
->          \a-\z, \A-\Z : some have special meaning escaped
->          \specialCharacters: all have literal meaning escaped
->          specialCharacters: some have special meaning unescaped 
->   2.2) additional escape "\" rules of SED specific special characters:
->          ": used to build the command string -> must be escaped everywhere
->          /: used to separate command strings -> must be escaped everywhere
->             or use a new separator, e.g. | or #
->          ': must not be escaped
->
-> Source to learn SED
->   $ info sed  ("$ man sed", and "$ sed --help" are just summaries)
->
-> In a nutshell, how SED work
->   Because Regex as well as SED commands and options are single characters,
->   digits or symbols, they are not easy to read, but extremly compact and
->   short in size.
->   By default SED reads a file line by line, and applies the whole sedScript
->   to one line at a time. This is called a cycle. But the default behaviour 
->   can be changed by certain commands. It is even possible to read a whole
->   file without ever ending one cycle.
->   SED has two buffers, called pattern space and holding space.
->   The pattern space is a one line buffer, where the whole sedScript is 
->   applied for each line of the file. Before a new line is read, this 
->   buffer is emptied. 
->   The holding space is a multi line buffer. It gets it's input
->   from the pattern space buffer. 
->   Because there is a mechanism to switch the content of the two buffers, 
->   the pattern space buffer can actually hold several lines of a file, 
->   to which the whole sedScript is applied in one cycle. 
->   There is also a mechanism to jump to labels within the sedScript, 
->   which can be used to skip certain commands of the sedScript, similar to 
->   the goto command in certain languages. 
->   SED has no if-else statments, but it has a mechanism to determine lines, 
->   to which the commands of the sedScript shall be applied. 
->   This is either a "line number from,line number to" range, 
->   a "regex from,regex to" range, or just a regex. 
->   For certain commands, like substitute "s" or delete "d", it is even
->   possible to define both a line number and a regex range.
->
-> That's it! The next section discusses the framework related functions. You are going to learn, how AWK can be used to create and make a `--help` or `--doc` option work and I am going to show you, how options from command line calls can be extracted and used to change global variables as well as to change the control flow in a way, we have just seen in the last paragraph.  
->
-> ![Bash script overview][1]
+> ![][1]
 >
 > 📚
 > </details>
 >
-> #### B.II) The SED Wrapper Test Script
+> #### A.I) Choose Test
+> <details>
+> <summary>📖  show me the framework overview text and image </summary>
+> 📚
+>
+>
+> ![][2]
+>
+> 📚
+> </details>
+>
+> #### A.I) Choose Test
+> <details>
+> <summary>📖  show me the framework overview text and image </summary>
+> 📚
+>
+>
+> ![][3]
+>
+> 📚
+> </details>
+>
+> #### A.I) Choose Test
+> <details>
+> <summary>📖  show me the framework overview text and image </summary>
+> 📚
+>
+>
+> ![][4]
+>
+> 📚
+> </details>
+>
+> #### A.I) Choose Test
+> <details>
+> <summary>📖  show me the framework overview text and image </summary>
+> 📚
+>
+>
+> ![][5]
+>
+> 📚
+> </details>
+>
+> #### A.I) Choose Test
+> <details>
+> <summary>📖  show me the framework overview text and image </summary>
+> 📚
+>
+>
+> ![][6]
+>
+> 📚
+> </details>
+>
+> #### A.I) Choose Test
+> <details>
+> <summary>📖  show me the framework overview text and image </summary>
+> 📚
+>
+>
+> ![][7]
+>
+> 📚
+> </details>
+>
+> 📚
+> </details>
+>
+>
+> ### B) The SED Wrapper Script
 >
 > <details>
-> <summary>📖  show me the framework functions </summary>
+> <summary>📖  please click to open the sed wrapper script </summary>
 > 📚
-> 
-> All right, that's it, congratulation! That went really well. We already reached the end of one of the most informative and comprehensive free tutorials about Bash scripting, that can be found on the internet. After a short break, you probably also want to have a look at the [link section][52] below or even visit one of my other repositories. You can find all the links on the [Home page][402] of this Wiki repository. If you would like to make a donation you can go to the [About Me][53] section or click the Donate Paypal-button. 
+>
+> #### A.I) Choose Test
+> <details>
+> <summary>📖  show me the framework overview text and image </summary>
+> 📚
+>
+>
+> ![][21]
+>
+> 📚
+> </details>
+>
+> #### A.I) Choose Test
+> <details>
+> <summary>📖  show me the framework overview text and image </summary>
+> 📚
+>
+>
+> ![][22]
+>
+> 📚
+> </details>
+>
+> #### A.I) Choose Test
+> <details>
+> <summary>📖  show me the framework overview text and image </summary>
+> 📚
+>
+>
+> ![][23]
+>
+> 📚
+> </details>
+>
+> #### A.I) Choose Test
+> <details>
+> <summary>📖  show me the framework overview text and image </summary>
+> 📚
+>
+>
+> ![][24]
+>
+> 📚
+> </details>
+>
+> #### A.I) Choose Test
+> <details>
+> <summary>📖  show me the framework overview text and image </summary>
+> 📚
+>
+>
+> ![][25]
+>
+> 📚
+> </details>
+>
+> #### A.I) Choose Test
+> <details>
+> <summary>📖  show me the framework overview text and image </summary>
+> 📚
+>
+>
+> ![][26]
+>
+> 📚
+> </details>
+>
+> #### A.I) Choose Test
+> <details>
+> <summary>📖  show me the framework overview text and image </summary>
+> 📚
+>
+>
+> ![][27]
+>
+> 📚
+> </details>
+>
+> #### A.I) Choose Test
+> <details>
+> <summary>📖  show me the framework overview text and image </summary>
+> 📚
+>
+>
+> ![][28]
+>
+> 📚
+> </details>
+>
+> #### A.I) Choose Test
+> <details>
+> <summary>📖  show me the framework overview text and image </summary>
+> 📚
+>
+>
+> ![][29]
+>
+> 📚
+> </details>
+>
+>
+>
+> 📚
+> </details>
+>
+> 📚
+> </details>
+>
+> That's it! We already reached the end of one of the most informative and comprehensive free tutorials about SED and Bash, that can be found on the internet. After a short break, you probably also want to have a look at the [link section][54] below or even visit one of my other repositories. You can find all the links on the [Home page][402] of this Wiki repository. If you would like to make a donation you can go to the [About Me][55] section or click the Donate Paypal-button. 
 >
 > Thank you very much for reading this tutorial. I hope you enjoyed it!
 >
-> ![ask user][5]
->
 > 📚
 > </details>
->
-> 📚
-> </details>
-> 
-> 📚
-> </details>
->
-> ### C) The SED Wrapper and the Test Script in text form
+
+
+> ### 📎 The SED Wrapper and the Test Script in text form
 >
 > <details>
 > <summary>📖  C) show me both scripts in text form </summary>
-> 📚
+> 📎
 >
 > ```Bash
+#!/bin/bash
+
+# SED Wrapper test script
+# Author: Roland Benz
+# Date: 9. Dec. 2018 
+
+TEST() {
+  
+  # Choose which tests to run
+  # set either to "y" or to ""
+  # ---------------------------------------------------------------------------
+  # Command "a" APPEND:
+  local _1_1_a_toAddressRange=""
+  local _1_2_a_toRegexRange=""
+  local _1_3_a_toAddressRange_oneLine=""
+  local _1_4_a_toRegexRange_oneRegex=""
+
+  # Command "i" INSERT:
+  local _2_1_i_toAddressRange=""
+  local _2_2_i_toRegexRange=""
+  local _2_3_i_toAddressRange_oneLine=""
+  local _2_4_i_toRegexRange_oneRegex=""
+  
+  # Command "d" DELETE:
+  local _3_1_d_addressRangeANDregexRange=""
+  local _3_2_d_addressRange=""
+  local _3_3_d_regexRange=""
+  local _3_4_d_addressRangeANDregexRange_oneRegex=""
+  local _3_5_d_addressRange_oneLine=""
+  local _3_6_d_regexRange_oneRegex=""
+  
+  # Command "=" PRINT LINENUMBERS:
+  local _4_1_eq_addressRangeANDregexRange=""
+  local _4_2_eq_addressRange=""
+  local _4_3_eq_regexRange=""
+  local _4_4_eq_addressRangeANDregexRange_oneRegex=""
+  local _4_5_eq_addressRange_oneLine=""
+  local _4_6_eq_regexRange_oneRegex=""
+  
+  # Command "p" PRINT LINECONTENT:
+  local _5_1_p_rangeANDbuffer_into_file=""
+  local _5_2_p_lineANDbuffer_into_file=""
+  local _5_3_p_range_into_file=""
+  local _5_4_p_line_into_file=""
+  
+  local _5_5_p_rangeANDbuffer_into_shell=""
+  local _5_6_p_lineANDbuffer_into_shell=""
+  local _5_7_p_range_into_shell=""
+  local _5_8_p_line_into_shell=""
+  
+  local _5_9_p_rangeANDbuffer_into_variable=""
+  local _5_10_p_lineANDbuffer_into_variable=""
+  local _5_11_p_range_into_variable=""
+  local _5_12_p_line_into_variable=""
+
+  # Command "s" SUBSTITUTE
+  local _6_1_s_addressRangeANDregexRange="y"
+  local _6_2_s_addressRange="y"
+  local _6_3_s_regexRange="y"
+  local _6_4_s_addressRangeANDregexRange_oneRegex="y"
+  local _6_5_s_addressRange_oneLine="y"
+  local _6_6_s_regexRange_oneRegex="y"
+  local _6_7_s_noRanges="y"
+  # ---------------------------------------------------------------------------
+
+  # Command "a" APPEND:
+  if [[ -n "$_1_1_a_toAddressRange" ]]; then 
+    ./Script_4_sed_wrapper.sh  "file_r.md" "file_w.md" \
+      "" "" "4,7" "" "a" "TEXT" "" ""
+  fi
+  if [[ -n "$_1_2_a_toRegexRange" ]]; then 
+    ./Script_4_sed_wrapper.sh  "file_r.md" "file_w.md" \
+      "" "" "" "/pattern1/,/pattern2/" "a" "TEXT" "" ""
+  fi
+  if [[ -n "$_1_3_a_toAddressRange_oneLine" ]]; then 
+    ./Script_4_sed_wrapper.sh  "file_r.md" "file_w.md" \
+      "" "" "6" "" "a" "TEXT" "" ""
+  fi
+  if [[ -n "$_1_4_a_toRegexRange_oneRegex" ]]; then 
+    ./Script_4_sed_wrapper.sh  "file_r.md" "file_w.md" \
+      "" "" "" "/pattern1/" "a" "TEXT" "" ""
+  fi
+
+  # Command "i" INSERT:
+  if [[ -n "$_2_1_i_toAddressRange" ]]; then 
+    ./Script_4_sed_wrapper.sh  "file_r.md" "file_w.md" \
+      "" "" "4,7" "" "i" "TEXT" "" ""
+  fi
+  if [[ -n "$_2_2_i_toRegexRange" ]]; then 
+    ./Script_4_sed_wrapper.sh  "file_r.md" "file_w.md" \
+      "" "" "" "/pattern1/,/pattern2/" "i" "TEXT" "" ""
+  fi
+  if [[ -n "$_2_3_i_toAddressRange_oneLine" ]]; then 
+    ./Script_4_sed_wrapper.sh  "file_r.md" "file_w.md" \
+      "" "" "4" "" "i" "TEXT" "" ""
+  fi
+  if [[ -n "$_2_4_i_toRegexRange_oneRegex" ]]; then 
+    ./Script_4_sed_wrapper.sh  "file_r.md" "file_w.md" \
+      "" "" "" "/pattern1/" "i" "TEXT" "" ""
+  fi
+  
+  # Command "d" DELETE:
+  if [[ -n "$_3_1_d_addressRangeANDregexRange" ]]; then 
+    ./Script_4_sed_wrapper.sh  "file_r.md" "file_w.md" \
+      "" "" "2,7" "/pattern1/,/pattern2/" "d" "" "" ""
+  fi
+  if [[ -n "$_3_2_d_addressRange" ]]; then 
+    ./Script_4_sed_wrapper.sh  "file_r.md" "file_w.md" \
+      "" "" "2,7" "" "d" "" "" ""
+  fi
+  if [[ -n "$_3_3_d_regexRange" ]]; then 
+    ./Script_4_sed_wrapper.sh  "file_r.md" "file_w.md" \
+      "" "" "" "/pattern1/,/pattern2/" "d" "" "" ""
+  fi
+  if [[ -n "$_3_4_d_addressRangeANDregexRange_oneRegex" ]]; then 
+    ./Script_4_sed_wrapper.sh  "file_r.md" "file_w.md" \
+      "" "" "2,7" "/pattern1/" "d" "" "" ""
+  fi
+  if [[ -n "$_3_5_d_addressRange_oneLine" ]]; then 
+    ./Script_4_sed_wrapper.sh  "file_r.md" "file_w.md" \
+      "" "" "2" "" "d" "" "" ""
+  fi
+  if [[ -n "$_3_6_d_regexRange_oneRegex" ]]; then 
+    ./Script_4_sed_wrapper.sh  "file_r.md" "file_w.md" \
+      "" "" "" "/pattern1/" "d" "" "" ""
+  fi
+  
+  # Command "=" PRINT LINENUMBERS:
+  if [[ -n "$_4_1_eq_addressRangeANDregexRange" ]]; then 
+    ./Script_4_sed_wrapper.sh  "file_r.md" "file_w.md" \
+      "-n" "" "2,7" "/pattern1/,/pattern2/" "=" "" "" ""
+  fi
+  if [[ -n "$_4_2_eq_addressRange" ]]; then 
+    ./Script_4_sed_wrapper.sh  "file_r.md" "file_w.md" \
+      "-n" "" "2,7" "" "=" "" "" ""
+  fi
+  if [[ -n "$_4_3_eq_regexRange" ]]; then 
+    ./Script_4_sed_wrapper.sh  "file_r.md" "file_w.md" \
+      "-n" "" "" "/pattern1/" "=" "" "" ""
+  fi
+  if [[ -n "$_4_4_eq_addressRangeANDregexRange_oneRegex" ]]; then 
+    ./Script_4_sed_wrapper.sh  "file_r.md" "file_w.md" \
+      "-n" "" "2,7" "/pattern1/" "=" "" "" ""
+  fi
+  if [[ -n "$_4_5_eq_addressRange_oneLine" ]]; then 
+    ./Script_4_sed_wrapper.sh  "file_r.md" "file_w.md" \
+      "-n" "" "2" "" "=" "" "" ""
+  fi
+  if [[ -n "$_4_6_eq_regexRange_oneRegex" ]]; then 
+    ./Script_4_sed_wrapper.sh  "file_r.md" "file_w.md" \
+      "-n" "" "" "/pattern1/" "=" "" "" ""
+  fi
+  
+  # Command "p" PRINT LINECONTENT:
+  if [[ -n "$_5_1_p_rangeANDbuffer_into_file" ]]; then 
+    ./Script_4_sed_wrapper.sh  "file_r.md" "file_w.md" \
+      "" "" "" "/pattern1/" "p" "" "" ""
+  fi
+  if [[ -n "$_5_2_p_lineANDbuffer_into_file" ]]; then 
+    ./Script_4_sed_wrapper.sh  "file_r.md" "file_w.md" \
+      "" "" "2" "" "p" "" "" ""
+  fi
+  if [[ -n "$_5_3_p_range_into_file" ]]; then 
+    ./Script_4_sed_wrapper.sh  "file_r.md" "file_w.md" \
+      "-n" "" "" "/pattern1/,/pattern2/" "p" "" "" ""   
+  fi
+  if [[ -n "$_5_4_p_line_into_file" ]]; then 
+    ./Script_4_sed_wrapper.sh  "file_r.md" "file_w.md" \
+      "-n" "" "2" "" "p" "" "" ""
+  fi
+  
+  if [[ -n "$_5_5_p_rangeANDbuffer_into_shell" ]]; then 
+    ./Script_4_sed_wrapper.sh  "file_r.md" "" \
+      "" "" "2,7" "/pattern1/,/pattern2/" "p" "" "" ""
+  fi
+  if [[ -n "$_5_6_p_lineANDbuffer_into_shell" ]]; then 
+    ./Script_4_sed_wrapper.sh  "file_r.md" "" \
+      "" "" "2" "" "p" "" "" ""
+  fi
+  if [[ -n "$_5_7_p_range_into_shell" ]]; then 
+    ./Script_4_sed_wrapper.sh  "file_r.md" "" \
+      "-n" "" "2,7" "/pattern1/" "p" "" "" ""
+  fi
+  if [[ -n "$_5_8_p_line_into_shell" ]]; then 
+    ./Script_4_sed_wrapper.sh  "file_r.md" "" \
+      "-n" "" "2" "" "p" "" "" ""
+  fi
+  
+  if [[ -n "$_5_9_p_rangeANDbuffer_into_variable" ]]; then 
+    var_5_9=$(./Script_4_sed_wrapper.sh  "file_r.md" "file_w.md" \
+      "" "" "2,7" "/pattern1/" "p" "" "" "")
+    echo "var_5_9::: ${var_5_9}"
+  fi
+  if [[ -n "$_5_10_p_lineANDbuffer_into_variable" ]]; then 
+    var_5_10=$(./Script_4_sed_wrapper.sh  "file_r.md" "file_w.md" \
+      "" "" "2" "" "p" "" "" "")
+    echo "var_5_10::: ${var_5_10[*]}"
+  fi
+  if [[ -n "$_5_11_p_range_into_variable" ]]; then 
+    var_5_11=$(./Script_4_sed_wrapper.sh  "file_r.md" "" \
+      "-n" "" "2,7" "" "p" "" "" "")
+    echo "var_5_11::: ${var_5_11[*]}"
+  fi
+  if [[ -n "$_5_12_p_line_into_variable" ]]; then 
+    var_5_12=$(./Script_4_sed_wrapper.sh  "file_r.md" "" \
+      "-n" "" "2" "" "p" "" "" "")
+    echo "var_5_12::: ${var_5_12[*]}"
+  fi
+ 
+  # Command "s" SUBSTITUTE
+  if [[ -n "$_6_1_s_addressRangeANDregexRange" ]]; then 
+    ./Script_4_sed_wrapper.sh  "file_r.md" "file_w.md" \
+      "" "" "2,7" "/pattern1/,/pattern2/" "s" "g" "search1" "replace1"   
+  fi
+  if [[ -n "$_6_2_s_addressRange" ]]; then 
+    ./Script_4_sed_wrapper.sh  "file_r.md" "file_w.md" \
+      "" "" "2,7" "" "s" "g" "search1" "replace1"
+  fi
+  if [[ -n "$_6_3_s_regexRange" ]]; then 
+    ./Script_4_sed_wrapper.sh  "file_r.md" "file_w.md" \
+      "" "" "" "/pattern1/,/pattern2/" "s" "g" "search1" "replace1"
+  fi
+  if [[ -n "$_6_4_s_addressRangeANDregexRange_oneRegex" ]]; then 
+    ./Script_4_sed_wrapper.sh  "file_r.md" "file_w.md" \
+      "" "" "2,7" "/pattern1/" "s" "g" "search1" "replace1"
+  fi
+  if [[ -n "$_6_5_s_addressRange_oneLine" ]]; then 
+    ./Script_4_sed_wrapper.sh  "file_r.md" "file_w.md" \
+      "" "" "2" "" "s" "g" "search1" "replace1"
+  fi
+  if [[ -n "$_6_6_s_regexRange_oneRegex" ]]; then 
+    ./Script_4_sed_wrapper.sh  "file_r.md" "file_w.md" \
+      "" "" "" "/pattern1/" "s" "g" "search1" "replace1"
+  fi
+  if [[ -n "$_6_7_s_noRanges" ]]; then 
+    ./Script_4_sed_wrapper.sh  "file_r.md" "file_w.md" \
+      "" "" "" "" "s" "g" "search1" "replace1"
+  fi
+
+}
+
+# call TEST function
+TEST
 > ```
 >
 > ```Bash
+> sed_Wrapper() {
+> 
+>   #doc_begin; help_begin-------------------------------------------------------
+>   # ---------------------------------------------------------------------------
+>   # sed_wrapper(): For Task II: 
+>   # Purpose: 
+>   #   A wrapper for SED with predefined SED script strings.
+>   #   Serves as a reminder of the syntax for the different SED commands.
+>   #
+>   # Arguments:
+>   #  There are a lot of input arguments, and they must all be passed at the 
+>   #  right position, for the function to work. Not used arguments are passed
+>   #  as an own separate empty string "". Because I only use the function
+>   #  programmatically, this is rather an advantage than a disadvantage.
+>   #   $1: file; the input file to read from; will be overwritten by $2
+>   #   $2  filetmp; the output file to write to; overwrites $1
+>   #   $3  commandLineOptions; SED Options; see "$ sed --help";
+>   #                           -E is hard coded here 
+>   #                           e.g. use -n with command 'p' or command '='
+>   #   $4  separator"; use it, if your strings contain many "/"
+>   #   $5  addressRange; either "N_from,M_to" or "M"
+>   #   $6  regexPattern; either "/reg_from/,/reg_to/" or "/reg/"
+>   #   $7  command; one of "a, i, d, p, =, s" (see "$ man sed" for a list)
+>   #   $8  commandOptions "for a,i:'TEXT' to add; for s: 'g' or '' "
+>   #   $9 substituteSearch; reg
+>   #   ${10} substituteReplace; text
+>   # 
+>   # SED: Usage
+>   #  SED -E sedOptions sedScript <inputfile >outputFile
+>   #
+>   # ---------------------------------------------------------------------------
+> 
+>   # INPUT: arguments
+>   local file="$1"
+>   local filetmp="$2"
+>   local commandLineOptions="$3"
+>   local separator="$4"
+>   local addressRange="$5"
+>   local regexRange="$6"
+>   local command="$7"
+>   local commandOptions="$8"
+>   local substituteSearch="$9"
+>   local substituteReplace="${10}"
+> 
+>   # sedScript: holds the instructions applied to each line of the file 
+>   local sedScript 
+> 
+>   # CHECK: input arguments
+>   echo "file: $file"
+>   echo "filetmp: $filetmp"
+>   echo "commandLineOptions: $commandLineOptions"
+>   echo "separator: $separator"
+>   echo "addressRange: $addressRange"
+>   echo "regexRange: $regexRange"
+>   echo "command: $command"
+>   echo "commandOptions: $commandOptions"
+>   echo "substituteSearch: $substituteSearch"
+>   echo "substituteReplace: $substituteReplace"
+> 
+> 
+>   #CHECK: number of arguments
+>   if [[ "$#" -ne 10 ]]; then
+>     echo "ERROR: number of arguments: $#; but should be 10"
+>     return
+>   fi
+>   echo "number of arguments: $#"
+> 
+>   #EMPTY: empty the file to write to 
+>   if [[ -n "$filetmp" ]]; then 
+>     true > "$filetmp"
+>   fi
+> 
+> 
+>   #BUILD: SED_SCRIPT
+>   #=================
+>   # apply default separator, if argument is empty
+>   if [[ -z "$separator" ]]; then
+>     sep="/"
+>   else
+>     sep="$separator"
+>   fi
+> 
+>   #CASE: input command
+>   case "$command" in
+>     a)
+>       # command to append text
+>       echo "command: a"
+>       if [[ -n "$addressRange" ]]; then
+>         sedScript="${addressRange}a $commandOptions"
+>       elif [[ -n "$regexRange" ]]; then
+>         sedScript="${regexRange}a $commandOptions"
+>       else
+>         echo "wrong application of command a"
+>       fi
+>       ;;
+>     i)
+>       #command to insert text
+>       echo "command: i"
+>       if [[ -n "$addressRange" ]]; then
+>         sedScript="${addressRange}i $commandOptions"
+>       elif [[ -n "$regexRange" ]]; then
+>         sedScript="${regexRange}i $commandOptions"
+>       else
+>         echo "wrong application of command i"
+>       fi
+>       ;;
+>     d)
+>       # command to delete text
+>       echo "command: d"
+>       if [[ -n "$addressRange" ]] && [[ -n "$regexRange" ]]; then
+>         sedScript="${addressRange}{${regexRange}d}"
+>       elif [[ -n "$addressRange" ]]; then
+>         sedScript="${addressRange}d $commandOptions"
+>       elif [[ -n "$regexRange" ]]; then
+>         sedScript="${regexRange}d $commandOptions"
+>       else
+>         echo "wrong application of command d"
+>       fi
+>       ;;
+>     =)
+>       # command to print line numbers
+>       echo "command: ="
+>       if [[ -n "$addressRange" ]] && [[ -n "$regexRange" ]]; then
+>         sedScript="${addressRange}{${regexRange}=}"
+>       elif [[ -n "$addressRange" ]]; then
+>         sedScript="${addressRange}= $commandOptions"
+>       elif [[ -n "$regexRange" ]]; then
+>         sedScript="${regexRange}= $commandOptions"
+>       else
+>         echo "wrong application of command ="
+>       fi
+>       ;;
+>     p)
+>       # command to print text
+>       echo "command: p"
+>       if [[ -n "$addressRange" ]] && [[ -n "$regexRange" ]]; then
+>         sedScript="${addressRange}{${regexRange}p}"
+>       elif [[ -n "$addressRange" ]]; then
+>         sedScript="${addressRange}p $commandOptions"
+>       elif [[ -n "$regexRange" ]]; then
+>         sedScript="${regexRange}p $commandOptions"
+>       else
+>         echo "wrong application of command p"
+>       fi
+>       ;;
+>     s)
+>       # command to substitute text
+>       echo "command: s"
+>       
+>       if [[ -n "$substituteSearch" ]] && [[ -n "$substituteReplace" ]]; then
+>         if [[ -n "$addressRange" ]] && [[ -n "$regexRange" ]]; then
+>           sedScript="${addressRange}{${regexRange}\
+>             s${sep}${substituteSearch}${sep}${substituteReplace}${sep}\
+>             ${commandOptions}}"
+>         elif [[ -n "$addressRange" ]]; then
+>           sedScript="${addressRange}\
+>             {s${sep}${substituteSearch}${sep}${substituteReplace}${sep}\
+>               ${commandOptions}}"
+>         elif [[ -n "$regexRange" ]]; then
+>           sedScript="${regexRange}\
+>             {s${sep}${substituteSearch}${sep}${substituteReplace}${sep}\
+>               ${commandOptions}}"
+>         else
+>           sedScript="\
+>             {s${sep}${substituteSearch}${sep}${substituteReplace}${sep}\
+>               ${commandOptions}}"
+>         fi
+>       else
+>         # unhandled or wrong command called
+>         echo "wrong application of command s"
+>         echo "substituteSearch: $substituteSearch\ 
+>           substituteReplace: $substituteReplace"
+>       fi
+>       ;;
+>   esac
+>  
+>   # echo the sed script
+>   echo "sedScript: $sedScript"
+> 
+>   # user interaction: 
+>   #
+>   # removed, same as in othe functions
+> 
+>   # SED: apply SED script to $file and write to $filetmp
+>   # ====================================================
+>   if [[ -n "$filetmp" ]]; then
+>     if [[ -n "$commandLineOptions" ]]; then
+>       echo "sed_1"
+>       sed -E "$commandLineOptions" -e "$sedScript" <"$file" >"$filetmp" 
+>     else
+>       echo "sed_2"
+>       sed -E -e "$sedScript" <"$file" >"$filetmp"
+>     fi
+>   else
+>     if [[ -n "$commandLineOptions" ]]; then
+>       echo "sed_3"
+>       sed -E "$commandLineOptions" -e "$sedScript" <"$file" 
+>     else
+>       echo "sed_4"
+>       sed -E -e "$sedScript" <"$file"
+>     fi
+>   fi
+> 
+>   #DIFF: show differences before and after
+>   if [[ -n "$filetmp" ]]; then 
+>     diff -u --color "$file" "$filetmp"
+>   fi
+> 
+>   #CAT: show file $filetmp
+>   if [[ -n "$filetmp" ]]; then 
+>     cat "$filetmp"
+>   fi
+> 
+> }
+> 
+> #call function
+> sed_Wrapper "$@"
+> # -----------------------------------------------------------------------------
 > ```
 >
-> 📚
+> 📎
 > </details>
 
 
@@ -170,7 +750,6 @@ this repository.
 >
 > 🌎 
 > </details>
-
 
 
 ### 💻 About me
@@ -226,6 +805,7 @@ this repository.
 >
 > </details>
 
+
 <p align="center">
 <a href="https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=ZJSNJNBGL8MVE&source=url" target="_blank">
   <img src="https://www.paypalobjects.com/en_US/CH/i/btn/btn_donateCC_LG.gif"/>
@@ -233,16 +813,36 @@ this repository.
 </p>
 
 ------------------------
-qoolixiloop, 2. Dec. 2018  
+qoolixiloop, 9. Dec. 2018  
 
 
 
 
 [//]: # (links only needed for 'qool-tmux-loop.wiki')
 
-[51]: #-the-bash-script
-[52]: #-links
-[53]: #-about-me
+[1]: pictures/sed_test_script_part_1.png
+[2]: pictures/sed_test_script_part_2.png
+[3]: pictures/sed_test_script_part_3.png
+[4]: pictures/sed_test_script_part_4.png
+[5]: pictures/sed_test_script_part_5.png
+[6]: pictures/sed_test_script_part_6.png
+[7]: pictures/sed_test_script_part_7.png
+[21]: pictures/sed_wrapper_script_to_test_part_1.png
+[22]: pictures/sed_wrapper_script_to_test_part_2.png
+[23]: pictures/sed_wrapper_script_to_test_part_3.png
+[24]: pictures/sed_wrapper_script_to_test_part_4.png
+[25]: pictures/sed_wrapper_script_to_test_part_5.png
+[26]: pictures/sed_wrapper_script_to_test_part_6.png
+[27]: pictures/sed_wrapper_script_to_test_part_7.png
+[28]: pictures/sed_wrapper_script_to_test_part_8.png
+[29]: pictures/sed_wrapper_script_to_test_part_9.png
+
+[50]: https://carbon.now.sh
+[51]: #-the-sed-wrapper-test-script
+[52]: #-the-sed-wrapper-script
+[53]: #-the-sed-wrapper-and-the-test-script-in-text-form
+[54]: #-links
+[55]: #-about-me
 
 [//]: # (github.com links of 'Code: README.md' and 'Wiki: Home.md')
 

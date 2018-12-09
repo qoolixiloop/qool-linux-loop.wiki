@@ -1,6 +1,5 @@
 <h1 align="center"> qool-linux-loop.wiki </h1>
-<h2 align="center"> How to use the 'SED' Command-Line-Utility efficiently </h2>
-coming soon
+<h2 align="center"> 'SED' Command-Line-Utility explained in a Nutshell </h2>
 
 
 ### 💖 Welcome Dear Friend!  
@@ -183,6 +182,7 @@ this repository.
 > </details>
 >
 > </details>
+
 
 <p align="center">
 <a href="https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=ZJSNJNBGL8MVE&source=url" target="_blank">

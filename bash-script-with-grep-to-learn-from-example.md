@@ -1,6 +1,6 @@
 <h1 align="center"> qool-linux-loop.wiki </h1>
 <h2 align="center"> Learn the 'GREP' Command-Line-Utility from example </h2>
-
+coming soon
 
 ### 💖 Welcome Dear Friend!  
 > You are visiting the qoolixiloop **Linux Wiki**. Please read on, if you like to find out, how you can profit from it.  
