@@ -89,7 +89,7 @@ coming soon
 > `\specialCharacters` | all have literal meaning escaped  
 > `specialCharacters` | some have special meaning unescaped  
 >
-> #### additional escaping rules of SED specific special characters  
+> #### Additional escaping rules of SED specific special characters  
 >
 > regex operators | meaning
 > :----------------- | :--------------------------
