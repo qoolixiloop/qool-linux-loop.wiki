@@ -1,6 +1,6 @@
 <h1 align="center"> qool-linux-loop.wiki </h1>
 <h2 align="center"> Learn the 'GREP' Command-Line-Utility from example </h2>
-coming soon
+
 
 ### 💖 Welcome Dear Friend!  
 > You are visiting the qoolixiloop **Linux Wiki**. Please read on, if you like to find out, how you can profit from it.  
@@ -9,79 +9,373 @@ coming soon
 
 
 ### ⏳ TL;DR 
-> Usually, GREP is only one of many command line utilities Linux professionals use. Especially, if only used from time to time, switching to it again is easy, if one either has an eidetic memory or a good **GREP Tutorial** at one's fingertips. For all those not like BBT's Sheldon Cooper, this Wiki page might be a real game changer.  
->
-> <details>
-> <summary> 📖  show more about the content of this site </summary>
-> ⏳
->
-> #### Why should one use an over 40 year old Unix Command Line Utility 
->
-> <details>
-> <summary> 📖  show me the reason why </summary>
-> ⏳
->
-> The next section [GREP][51] follows these rules and additionally provides many useful helper- or template function, which I termed **framework functions**.  
->
-> ⏳
-> </details>
->
-> ⏳
->
-> </details>
+> Usually, GREP is only one of many command line utilities Linux professionals use. Especially, if only used from time to time, switching to it again is easy, if one either has an eidetic memory or a good **GREP Tutorial** at one's fingertips. In case you would like to get an overview of Grep and extended Regex you probably might also want to visit my wiki pages [Regex Cheet-Sheet][908] and [Grep in a nutshell][905]. Even though the latter has started off as a nutshell, due to the extent of the topic, has rather become a very concisely structured rabbit hole, which is why I split off the Regex and Example sections into its own webpages.  
 
 
-### 📚 GREP
-> This section contains .  
->
->
-> ### B) The Tutorial
->
+### Grep and Extended Regex Examples
+> This section provides 24 Grep examples run with extended Regex on five simple example files in two nested folders. The examples are chosen well to cover everything you need to know about Grep, even though the Regex part is rather basic. For each example the Grep command line string as well as a colored output with its matching part is presented.
 > <details>
-> <summary>📖  please click here to open the tutorial </summary>
+> <summary>📖  click me to open the tutorial </summary>
 > 📚
 >
-> #### B.II) Extended Regex Rules in detail
+> ### A.1) Input Files
 > <details>
-> <summary>📖  show me the framework overview text and image </summary>
+> <summary>📖  show input example files </summary>
 > 📚
 >
+> The image below shows the five example input files in the folders `./foo` and `./foo/bar`. Those were used by the Bash Script of the next subsection `A.2)`  to run the 24 Grep examples shown in subsection `A.3)`.  
+>
+> ![picture of input files][46]
 >
 > 📚
 > </details>
 >
-> #### B.II) GREP and Expanded Regex Examples
+> ### A.2) Bash Script to run Grep Examples
+> <details>
+> <summary>📖  show image of bash script </summary>
+> 📚
+>
+> The image below shows the Bash script I used to generate the output for the 24 Grep examples, as shown in the next subsection `A.3`.
+>
+> ![grep bash example script][45] 
+>
+> 📚
+> </details>
+>
+> ### A.3) The Grep Examples
+> <details>
+> <summary>📖  show the examples </summary>
+> 📚
 >
 > <details>
-> <summary>📖  show me the framework functions </summary>
+> <summary>📖  example 1: find a or b </summary>
 > 📚
-> 
-> All right, that's it, congratulation! That went really well. We already reached the end of one of the most informative and comprehensive free tutorials about Bash scripting, that can be found on the internet. After a short break, you probably also want to have a look at the [link section][52] below or even visit one of my other repositories. You can find all the links on the [Home page][402] of this Wiki repository. If you would like to make a donation you can go to the [About Me][53] section or click the Donate Paypal-button. 
+>
+> **Ex.1)** Find all lines in file `./foo/dar.txt` that contain 'spanish' or 'give'.  
+>      $ grep -E --color 'spanish | give' ./foo/dar.txt  
+>
+> Output:  
+> ![Ex1][1]  
+>
+> 📚
+> </details>
+>
+> <details>
+> <summary>📖  example 2: find a and b </summary>
+> 📚
+>
+> **Ex.2)** Find all lines in file `./foo/dar.txt `that contain both 'spanish' and 'give'.  
+>      $ grep -E --color 'spanish' ./foo/dar.txt | grep 'give'  
+>
+> Output:  
+> ![Ex2][2]  
+>
+> 📚
+> </details>
+>
+> <details>
+> <summary>📖  example 3: file and stdin </summary>
+> 📚
+>
+> **Ex.3)** Search in both standard input '-' and in file `./foo/dar.txt`.  
+>      $ cat ./foo/car.txt | grep -E --color 'cool' - ./foo/dar.txt  
+>
+> Output:  
+> ![Ex3][3]  
+>
+> 📚
+> </details>
+>
+> <details>
+> <summary>📖  example 4: across lines </summary>
+> 📚
+>
+> **Ex.4)** Match across lines:  
+> a) transform the input before giving it to 'Grep'.  
+> b) turn to ‘AWK’, ‘SED’, ‘PERL’, or many other utilities that are designed to operate across lines.  
+> c) use option `-z` to match newlines in the input. -E and -z does not work,
+> what would suggest, that it only works with Basic GNU Grep.  
+>      $ printf 'foo bla\nbla bar\n' | grep --color -z 'foo.*[[:space:]]\+.*bar'  
+>      $ printf 'foo\nbar\n' | grep -E --color -z 'foo[[:space:]]\+bar'  
+>
+> Output:  
+> ![Ex4][4]  
+>
+> 📚
+> </details>
+>
+> <details>
+> <summary>📖  example 5: list file names </summary>
+> 📚
+>
+> **Ex.5)** List all `txt` files in `./foo/*.txt` whose contents mention ‘cool’. Do not check its subdirectories.  
+>      $ grep -E --color -l 'cool' ./foo/*.txt  
+>
+> Output:  
+> ![Ex5][5]  
+>
+> 📚
+> </details>
+>
+> <details>
+> <summary>📖  example 6: search whole tree </summary>
+> 📚
+>
+> **Ex.6)** Search for ‘cool’ in all files in directory `./foo` and its subdirectories, because of the `-r` option.  
+>      $ grep -E --color -r 'cool' ./foo  
+>
+> Output:  
+> ![Ex6][6]  
+>
+> 📚
+> </details>
+>
+> <details>
+> <summary>📖  example 7: search whole tree for .txt files </summary>
+> 📚
+>
+> **Ex.7)** Search only `txt` files in directory `./foo` and it's subdirectories. `-print0` prints fullnames with newline. `-0` option means, that input items are terminated by newline. `-r` option says, that standard input only should be processed, if it contains any non blanks.  
+>      $ find ./foo -name '*.txt' -print0 | xargs -0r grep -E --color -H 'cool'  
+>
+> Output:  
+> ![Ex7][7]  
+>
+> 📚
+> </details>
+>
+> <details>
+> <summary>📖  example 8: search one folder for .txt files </summary>
+> 📚
+>
+> **Ex.8)** Look for ‘cool’ in all files in `./foo`, whose names end in ‘.txt’.  Do not check subdirectories.  
+>      $ grep -E --color -H 'cool' ./foo/*.txt  
+>
+> Output:  
+> ![Ex8][8]  
+>
+> 📚
+> </details>
+>
+> <details>
+> <summary>📖  example 9: search whole tree for .txt files </summary>
+> 📚
+>
+> **Ex.9)** Same as Ex.7. Search only `txt` files in directory `./foo` and its subdirectories, because of the `-r` option.  
+>      $ grep -E --color -r --include='*.txt' 'cool' ./foo  
+>
+> Output:  
+> ![Ex9][9]  
+>
+> 📚
+> </details>
+>
+> <details>
+> <summary>📖  example 10: pattern starting with - </summary>
+> 📚
+>
+> **Ex.10)** Search for all lines matching ‘--co op--’.  Without ‘-e’, ‘grep’ would attempt to parse ‘--co op--’ as a list of options. Shellcheck will warn anyway.  
+>      $ grep -E --color -r -e '--co op--' ./foo  
+>
+> Output:  
+> ![Ex10][10]  
+>
+> 📚
+> </details>
+>
+> <details>
+> <summary>📖  example 11: search for entire words </summary>
+> 📚
+>
+> **Ex.11)** Search only for instances of ‘pool’ that are entire words; it does not match ‘swimmingpool’.  
+>      $ grep -E --color -r -w 'pool' ./foo  
+>
+> Output:  
+> ![Ex11][11]  
+>
+> 📚
+> </details>
+>
+> <details>
+> <summary>📖  example 12: start and end of words </summary>
+> 📚
+>
+> **Ex.12)** For more control, use ‘\<’ and ‘\>’ to match the start and end of words.  For example: searches only for words ending in ‘pool’, so it matches the word ‘swimmingpool’.  
+>      $ grep -E --color -r 'pool\>' ./foo  
+>
+> Output:  
+> ![Ex12][12]  
+>
+> 📚
+> </details>
+>
+> <details>
+> <summary>📖  example 13: print context </summary>
+> 📚
+>
+> **Ex.13)** Print one line of context around each matching line of all files
+> in directory `./foo/*`. Do not check subdirectories.  
+>      $ grep -E --color -C 1 '500' ./foo/*  
+>
+> Output:  
+> ![Ex13][13]  
+>
+> 📚
+> </details>
+>
+> <details>
+> <summary>📖  example 14: print also file name </summary>
+> 📚
+>
+> **Ex.14)** Print also the name of the file for each match, with the -H flag or by reading the null device as second file.  
+>      $ grep -E --color -H 'cool' ./foo/car.txt  
+>      $ grep -E --color 'cool' ./foo/car.txt /dev/null  
+>
+> Output:  
+> ![Ex14][14]  
+>
+> 📚
+> </details>
+>
+> <details>
+> <summary>📖  example 15: search in output of command ps </summary>
+> 📚
+>
+> **Ex.15)** Do not print the ‘ps’ output line for ‘grep’, by using `c` as an operator within a class instead of a literal `c`.  
+>      $ ps -ef | grep -E --color '[c]ron'  
+>      $ pgrep -l 'cron'  
+>
+> Output:  
+> ![Ex15][15]  
+>
+> 📚
+> </details>
+>
+> <details>
+> <summary>📖  example 16: palidrome, mirror-symmetric words </summary>
+> 📚
+>
+> **Ex.16)** Express palindromes by using back-references. A palindrome of 5 characters, that matches the word “topot” or “zipiz.”  
+>      $ grep -E --color -r -w -e '(.)(.).\2\1' ./foo  
+>
+> Output:  
+> ![Ex16][16]  
+>
+> 📚
+> </details>
+>
+> <details>
+> <summary>📖  example 17: unexpected behavior of backreferences </summary>
+> 📚
+>
+> **Ex.17)** This gives no output. The second alternate in this example can only match if the first alternate has matched.  
+>      $ echo 'ja' | grep -E --color '(a)\1|j\1'  
+>
+> Output:  
+> ![Ex17][17]  
+>
+> 📚
+> </details>
+>
+> <details>
+> <summary>📖  example 18: list filenames, one line does not match </summary>
+> 📚
+>
+> **Ex.18)** lists the names of all files containing one or more lines that do NOT match, with the `-lv` options.  
+>      $ grep -E --color -r -lv 'cool' ./foo  
+>
+> Output:  
+> ![Ex18][18]  
+>
+> 📚
+> </details>
+>
+> <details>
+> <summary>📖  example 19: list filenames, no line does match </summary>
+> 📚
+>
+> **Ex.19)** To list the names of all files that contain NO matching lines, use the ‘-L’ options.  
+>      $ grep -E --color -r -L 'cool' ./foo  
+>
+> Output:  
+> ![Ex19][19]  
+>
+> 📚
+> </details>
+>
+> <details>
+> <summary>📖  example 20: list filenames, all lines matching  </summary>
+> 📚
+>
+> **Ex.20)** To list the names of all files that contain ALL matching lines, use the ‘-Lv’ options.  
+>      $ grep -E --color -r -Lv 'cool' ./foo  
+>
+> Output:  
+> ![Ex20][20]  
+>
+> 📚
+> </details>
+>
+> <details>
+> <summary>📖  example 21: match every line  </summary>
+> 📚
+>
+> **Ex.21)** match every input line.  
+>      $ grep -E --color ''  ./foo/car.txt  
+>      $ grep -E --color ‘^’  ./foo/car.txt  
+>      $ grep -E --color ‘$’  ./foo/car.txt  
+>      $ grep -E --color ‘.*’ ./foo/car.txt  
+>
+> Output:  
+> ![Ex21][21]  
+>
+> 📚
+> </details>
+>
+> <details>
+> <summary>📖  example 22: match empty lines </summary>
+> 📚
+>
+> **Ex.22)** Match empty lines. But only one last empty line is for some reason not matched as an empty line.  
+>      $ grep -E --color -r ‘^$’ ./foo  
+>
+> Output:  
+> ![Ex22][22]  
+>
+> 📚
+> </details>
+>
+> <details>
+> <summary>📖 example 23: match blank lines </summary>
+> 📚
+>
+> **Ex.23)** Only match blank lines, meaning either empty ones or filled only with tab or space character(s). The `-n` option also prints the line number.  
+>      $ grep -E --color -r -n ‘^[[:blank:]]*$’ ./foo  
+>
+> Output:  
+> ![Ex23][23]  
+>
+> 📚
+> </details>
+>
+> <details>
+> <summary>📖  example 24: no match ever </summary>
+> 📚
+>
+> **Ex.24)** To match no lines. The option `-f SCRIPT` expect a script with Regex pattern. The null device does never return anything.  
+>      $ grep -E --color -r -f /dev/null ./foo  
+>
+> Output:  
+> ![Ex24][24]  
+>
+> 📚
+> </details>
+>
+> That's it, congratulation! We already reached the end of one of the most concise free tutorials about GREP command line utility, that can be found on the internet. After a short break, you probably also want to have a look at the [link section][52] below or even visit one of my other repositories. You can find all the links on the [Home page][902] of this Wiki repository. If you would like to make a donation you can go to the [About Me][53] section or click the Donate Paypal-button. 
 >
 > Thank you very much for reading this tutorial. I hope you enjoyed it!
 >
-> ![ask user][5]
->
 > 📚
 > </details>
->
-> 📚
-> </details>
-> 
-> 📚
-> </details>
->
-> ### C) The GREP test scripts in text form
->
-> <details>
-> <summary>📖  C) show me both scripts in text form </summary>
-> 📚
->
-> ```Bash
-> ```
->
-> ```Bash
-> ```
 >
 > 📚
 > </details>
@@ -166,12 +460,43 @@ this repository.
 </p>
 
 ------------------------
-qoolixiloop, 23. Nov. 2018  
+qoolixiloop, 11. Dec. 2018  
 
 
 
 
 [//]: # (links only needed for 'qool-tmux-loop.wiki')
+
+[1]: pictures/Ex1.png
+[2]: pictures/Ex2.png
+[3]: pictures/Ex3.png
+[4]: pictures/Ex4.png
+[5]: pictures/Ex5.png
+[6]: pictures/Ex6.png
+[7]: pictures/Ex7.png
+[8]: pictures/Ex8.png
+[9]: pictures/Ex9.png
+[10]: pictures/Ex10.png
+[11]: pictures/Ex11.png
+[12]: pictures/Ex12.png
+[13]: pictures/Ex13.png
+[14]: pictures/Ex14.png
+[15]: pictures/Ex15.png
+[16]: pictures/Ex16.png
+[17]: pictures/Ex17.png
+[18]: pictures/Ex18.png
+[19]: pictures/Ex19.png
+[20]: pictures/Ex20.png
+[21]: pictures/Ex21.png
+[22]: pictures/Ex22.png
+[23]: pictures/Ex23.png
+[24]: pictures/Ex24.png
+[45]: pictures/bash_grep_example_script.png
+[46]: pictures/bash_input_for_GrepNutshellExamples.png
+[50]: https://carbon.now.sh
+[51]: #-grep-and-extended-regex-examples
+[52]: #-links
+[53]: #-about-me
 
 
 [//]: # (github.com links of 'Code: README.md' and 'Wiki: Home.md')
@@ -223,6 +548,7 @@ qoolixiloop, 23. Nov. 2018
 [905]: https://github.com/qoolixiloop/qool-linux-loop/wiki/grep-in-a-nutshell
 [906]: https://github.com/qoolixiloop/qool-linux-loop/wiki/bash-script-with-grep-to-learn-from-example
 [907]: https://github.com/qoolixiloop/qool-linux-loop/wiki/cut-in-a-nutshell
+[908]: https://github.com/qoolixiloop/qool-linux-loop/wiki/regex-cheetsheet
 [1003]: https://github.com/qoolixiloop/qool-markdown-loop/wiki/browser-navigation-with-grip-running
 [1004]: https://github.com/qoolixiloop/qool-markdown-loop/wiki/add-paypal-button
 [1005]: https://github.com/qoolixiloop/qool-markdown-loop/wiki/add-images
