@@ -347,7 +347,7 @@
 > <summary>📖  show input example files </summary>
 > 📚
 >
-> The image below shows the example scripts, that were used for the Bash Script to run Grep Examples shown in the next subsection A.III.2).  
+> The image below shows the five example input files in the folders `./foo` and `./foo/bar`. Those were used by the Bash Script of the next subsection `A.III.2)`  to run the 24 Grep examples shown in subsection `A.III.3)`.  
 >
 > ![picture of input files][46]
 >
@@ -358,6 +358,8 @@
 > <details>
 > <summary>📖  show image of bash script </summary>
 > 📚
+>
+> The image below shows the Bash script I used to generate the output for the 24 Grep examples, as shown in the next subsection `A.III.3`.
 >
 > ![grep bash example script][45] 
 >
