@@ -15,9 +15,9 @@
 > <summary> 📖  show more about the content of this site </summary>
 > ⏳
 >
+> The next section [The SED Wrapper with Test Script][51] contains a tutorial about SED, in which I am going to present 35 examples, how SED can be used. For each of the commands `append`, `insert`, `delete`, `print line numbers`, `print text` and `substitute` there will be between four and eight examples each. For each example the input to my SED wrapper function, the generated SED script, the whole SED command line input, and the colorized output of the `$ diff file_before_change file_after_change` command are presented.  
 >
-> The next section [The SED Wrapper with Test Script][51] .  
->
+> Because the examples cover all of the most important SED commands this webpage is an ideal reference for everyone, who likes to work with SED, but from time to time struggles with the syntax.  
 >
 > ⏳
 >
@@ -25,36 +25,35 @@
 
 
 ### 📚 The SED Wrapper with Test Script 
-> This section contains the core of one of my Bash functions, which I use for bigger tasks like building my Markdown webpages on GitHub. I made nice images of the important parts of the scripts and added explanations. There is also a button below which opens the whole code in text form. It allows to make a text search with the Browser's search functionality.  
+> This section contains the core of one of my Bash functions called `sed_wrapper()`, which I use to build my Markdown webpages on GitHub. I made images of the most important parts of the script as well as of the test script I used, to test the function. The next section [The SED Wrapper and the Test Script in text form][53] contains both scripts in text form, which allows to make a text search with the Browser's search functionality.  
 >
 > <details>
 > <summary>📖  please click to open the tutorial </summary>
 > 📚
 >
-> ### The Content of the Tutorial
+> ### A) The Content of the Tutorial
 >
 > <details>
 > <summary>📖  tell me more about the content of the tutorial ... </summary>
 > 📚
 >
-> The **first part**, [A) The SED Wrapper Test Script][51], show nice images of the function `sed_wrapper_test()`, whose purpose is, to make the requested function calls for the `sed_wrapper()` function, which is explaind in the second part. The test script shows, how to call the SED wrapper function from within another script or alternatively from command line.  
+> The **first part**, [B) The SED Wrapper Test Script][51], shows the images of the function `sed_wrapper_test()`, whose purpose was to test the `sed_wrapper()` function. As mentioned in the introduction to this webpage, this is the interesting part, if you would like to learn SED by example. For each of the 35 examples I also added nice images, which show each SED command and a comparison before and after the change.  
 >
-> The **second part**, [B) The SED Wrapper Script][52], shows nice images of the function `sed_wrapper()` and some general remarks about its usage. However, the main focus lies on the structure of SED itself. An in-depth discussion about the SED wrapper function can be found [here][403], where I present my extensive Bash script, which I wrote to automate frequent tasks, while building webpages on GitHub.  
+> The **second part**, [C) The SED Wrapper Script][52], shows the images of the function `sed_wrapper()` and some general remarks about its usage. However, the main focus lies on the structure of SED itself. An in-depth discussion about the SED wrapper function can be found [here][403], where I present my extensive Bash script, which I wrote to automate frequent tasks, while building webpages on GitHub.  
 >
-> And finally, there is also a section below, which contains [the SED wrapper and the test script in text form][53].  
->
-> All images in this sections were made with a Vim Plugin that sends the code to [Carbon.Now.Sh][50].  
+> All images in these sections were made with a Vim Plugin that sends the code to [Carbon.Now.Sh][50].  
 >
 > 📚
 > </details>
 >
-> ### A) The SED Wrapper Test Script
+> ### B) The SED Wrapper Test Script
+> As you will see, I cut the script into seven pieces and placed them into separate subsecions. The first subsection shows the used input file, as well as the part of the test script, in which I call the test cases. The subsequent subsections cover one important SED command each.
 >
 > <details>
 > <summary>📖  please click to open the test script </summary>
 > 📚
 >
-> #### A.1) Choose Test
+> #### B.1) Choose a Test
 > <details>
 > <summary>📖  please click to open the content </summary>
 > 📚
@@ -72,19 +71,23 @@
 > 8 text1 pattern2 text2 search2 text3  
 > 9 text1 pattern3 text2 search3 text3  
 >
->
+> And this is the first part of the test script, in which I can turn on and off the 35 test cases.
 >
 > ![test script][1]
 >
 > 📚
 > </details>
 >
-> #### A.2) Call Tests for Append Command
+> #### B.2) Call Tests for the Append Command
 > <details>
 > <summary>📖  please click to open the content </summary>
 > 📚
 >
+> Below is the part of the test script, which calls the SED wrapper function for the `append` command. The four subsequent images show the output, which might be more interesting.  
+>
 > ![test script][2]
+>
+> Each image shows on the left side the input arguments in red, as well as the SED script and the final SED commmand line input. On the right side is shown, what the command `$ diff file_before_change file_after_change` generated. In green are the added lines, in red the removed lines and in blue the context, i.e. the lines, that have not changed. If you would like to compare with the original input, you can find the input file in the subsection [B.1) Choose a Test][].  
 >
 > ![ouput 1.1][60]
 > ![ouput 1.2][61]
@@ -94,13 +97,16 @@
 > 📚
 > </details>
 >
-> #### A.3) Call Tests for Insert Command
+> #### B.3) Call Tests for the Insert Command
 > <details>
 > <summary>📖  please click to open the content </summary>
 > 📚
 >
+> Below is the part of the test script, which calls the SED wrapper function for the `insert` command. The four subsequent images show the output, which might be more interesting.  
 >
 > ![test script][3]
+>
+> Each image shows on the left side the input arguments in red, as well as the SED script and the final SED commmand line input. On the right side is shown, what the command `$ diff file_before_change file_after_change` generated. In green are the added lines, in red the removed lines and in blue the context, i.e. the lines, that have not changed. If you would like to compare with the original input, you can find the input file in the subsection [B.1) Choose a Test][].  
 >
 > ![ouput 2.1][64]
 > ![ouput 2.2][65]
@@ -110,13 +116,17 @@
 > 📚
 > </details>
 >
-> #### A.4) Call Tests for Delete Command
+> #### B.4) Call Tests for the Delete Command
 > <details>
 > <summary>📖  please click to open the content </summary>
 > 📚
 >
 >
+> Below is the part of the test script, which calls the SED wrapper function for the `delete` command. The six subsequent images show the output, which might be more interesting.  
+>
 > ![test script][4]
+>
+> Each image shows on the left side the input arguments in red, as well as the SED script and the final SED commmand line input. On the right side is shown, what the command `$ diff file_before_change file_after_change` generated. In green are the added lines, in red the removed lines and in blue the context, i.e. the lines, that have not changed. If you would like to compare with the original input, you can find the input file in the subsection [B.1) Choose a Test][].  
 >
 > ![ouput 3.1][68]
 > ![ouput 3.2][69]
@@ -128,13 +138,19 @@
 > 📚
 > </details>
 >
-> #### A.5) Call Tests for Print Line Numbers Command
+> #### B.5) Call Tests for the Print Line Numbers Command
 > <details>
 > <summary>📖  please click to open the content </summary>
 > 📚
 >
 >
+> Below is the part of the test script, which calls the SED wrapper function for the `print line number` command. The six subsequent images show the output, which might be more interesting.  
+>
 > ![test script][5]
+>
+> Each image shows on the left side the input arguments in red, as well as the SED script and the final SED commmand line input. On the right side is shown, what the command `$ diff file_before_change file_after_change` generated. In green are the added lines, in red the removed lines and in blue the context, i.e. the lines, that have not changed. If you would like to compare with the original input, you can find the input file in the subsection [B.1) Choose a Test][]. As you can see, the command line option `-n` makes, that all lines of working buffer are erased without printing them. The print command prints only those lines, which match the so called address, which is either the line number range, the Regex range or the Regex.  
+>
+ 
 >
 > ![ouput 4.1][74]
 > ![ouput 4.2][75]
@@ -146,13 +162,17 @@
 > 📚
 > </details>
 >
-> #### A.6) Call Tests for Print Text Command
+> #### B.6) Call Tests for the Print Text Command
 > <details>
 > <summary>📖  please click to open the content </summary>
 > 📚
 >
 >
+> Below is the part of the test script, which calls the SED wrapper function for the `print text` command. The eight subsequent images show the output, which might be more interesting.  
+>
 > ![test script][6]
+>
+> Each image shows on the left side the input arguments in red, as well as the SED script and the final SED commmand line input. On the right side is shown, what the command `$ diff file_before_change file_after_change` generated. In green are the added lines, in red the removed lines and in blue the context, i.e. the lines, that have not changed. If you would like to compare with the original input, you can find the input file in the subsection [B.1) Choose a Test][]. As you can see, the command line option `-n` makes, that all lines of working buffer are erased without printing them. The print command prints only those lines, which match the so called address, which is either the line number range, the Regex range or the Regex.  
 >
 > ![ouput 5.1][80]
 > ![ouput 5.2][81]
@@ -166,13 +186,17 @@
 > 📚
 > </details>
 >
-> #### A.7) Call Tests for Substitute Text Commmand
+> #### B.7) Call Tests for the Substitute Commmand
 > <details>
 > <summary>📖  please click to open the content </summary>
 > 📚
 >
 >
+> Below is the part of the test script, which calls the SED wrapper function for the `substitute` command. The seven subsequent images show the output, which might be more interesting.  
+>
 > ![test script][7]
+>
+> Each image shows on the left side the input arguments in red, as well as the SED script and the final SED commmand line input. On the right side is shown, what the command `$ diff file_before_change file_after_change` generated. In green are the added lines, in red the removed lines and in blue the context, i.e. the lines, that have not changed. If you would like to compare with the original input, you can find the input file in the subsection [B.1) Choose a Test][].  
 >
 > ![ouput 6.1][88]
 > ![ouput 6.2][89]
@@ -189,101 +213,103 @@
 > </details>
 >
 >
-> ### B) The SED Wrapper Script
+> ### C) The SED Wrapper Script
+> As you will see, I cut the script into nine pieces and placed them into separate subsecions. The first subsection shows the documentation of the function, as well as the part of the script, in which I assign the arguments to local variables. The subsequent subsections cover one important SED command each and in which the SED scripts are generated. And finally, the last subsection is where SED is called and afterwards the command `$ diff file_before_change file_after_change` generates and prints the changes made by SED into the shell.  
 >
 > <details>
 > <summary>📖  please click to open the sed wrapper script </summary>
 > 📚
 >
-> #### B.1) Doc and assignment of Arguments
+> #### C.1) Doc and assignment of Arguments
 > <details>
 > <summary>📖  please click to open the content </summary>
 > 📚
 >
 >
-> ![][21]
+> ![function description and argument assignment][21]
 >
 > 📚
 > </details>
 >
-> #### B.2) Separator
+> #### C.2) Separator
+> <details>
+> <summary>📖  please click to open the content </summary>
+> 📚
+>
+> The separator can be changed for the substitute command. As you could see in the subsection [B7) Call Tests for the Substitute Command][] the separator for the Regex address range or Regex address can be different from the separator of the `substitute` command.
+>
+> ![separator][22]
+>
+> 📚
+> </details>
+>
+> #### C.3) Case Statement: SED Script with Append Command
 > <details>
 > <summary>📖  please click to open the content </summary>
 > 📚
 >
 >
-> ![][22]
+> ![apppend command][23]
 >
 > 📚
 > </details>
 >
-> #### B.3) Case Statement: SED Script with Append Command
+> #### C.4) Case Statement: SED Script with Insert Command
 > <details>
 > <summary>📖  please click to open the content </summary>
 > 📚
 >
 >
-> ![][23]
+> ![insert command][24]
 >
 > 📚
 > </details>
 >
-> #### B.4) Case Statement: SED Script with Insert Command
+> #### C.5) Case Statement: SED Script with Delete Command
 > <details>
 > <summary>📖  please click to open the content </summary>
 > 📚
 >
 >
-> ![][24]
+> ![delete command][25]
 >
 > 📚
 > </details>
 >
-> #### B.5) Case Statement: SED Script with Delete Command
+> #### C.6) Case Statement: SED Script with Print Line Numbers Command
 > <details>
 > <summary>📖  please click to open the content </summary>
 > 📚
 >
 >
-> ![][25]
+> ![print line number command][26]
 >
 > 📚
 > </details>
 >
-> #### B.6) Case Statement: SED Script with Print Line Numbers Command
+> #### C.7) Case Statement: SED Script with Print Text Command
 > <details>
 > <summary>📖  please click to open the content </summary>
 > 📚
 >
 >
-> ![][26]
+> ![print text command][27]
 >
 > 📚
 > </details>
 >
-> #### B.7) Case Statement: SED Script with Print Text Command
+> #### C.8) Case Statement: SED Script with Substitute Command
 > <details>
 > <summary>📖  please click to open the content </summary>
 > 📚
 >
 >
-> ![][27]
+> ![substitute command][28]
 >
 > 📚
 > </details>
 >
-> #### B.8) Case Statement: SED Script with Substitute Command
-> <details>
-> <summary>📖  please click to open the content </summary>
-> 📚
->
->
-> ![][28]
->
-> 📚
-> </details>
->
-> #### B.9) Run SED
+> #### C.9) Run SED
 > <details>
 > <summary>📖  please click to open the content </summary>
 > 📚
@@ -298,7 +324,7 @@
 > 📚
 > </details>
 >
-> That's it! We already reached the end of one of the most informative and comprehensive free tutorials about SED and Bash, that can be found on the internet. After a short break, you probably also want to have a look at the [link section][54] below or even visit one of my other repositories. You can find all the links on the [Home page][402] of this Wiki repository. If you would like to make a donation you can go to the [About Me][55] section or click the Donate Paypal-button. 
+> That's it! We already reached the end of one of the most informative and comprehensive free tutorials about SED and Bash, that can be found on the internet. After a short break, you probably also want to have a look at the [link section][54] below or even visit one of my other repositories. You can find all the links on the [Home page][402] of this Wiki repository. If you would like to make a donation you can go to the [About Me][55] section or click the Donate Paypal-button.  
 >
 > Thank you very much for reading this tutorial. I hope you enjoyed it!
 >
