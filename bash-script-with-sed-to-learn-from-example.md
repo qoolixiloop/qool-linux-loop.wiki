@@ -74,7 +74,7 @@
 >
 >
 >
-> ![][1]
+> ![test script][1]
 >
 > 📚
 > </details>
@@ -84,8 +84,12 @@
 > <summary>📖  please click to open the content </summary>
 > 📚
 >
+> ![test script][2]
 >
-> ![][2]
+> ![ouput 1.1][60]
+> ![ouput 1.2][61]
+> ![ouput 1.3][62]
+> ![ouput 1.4][63]
 >
 > 📚
 > </details>
@@ -96,7 +100,12 @@
 > 📚
 >
 >
-> ![][3]
+> ![test script][3]
+>
+> ![ouput 2.1][64]
+> ![ouput 2.2][65]
+> ![ouput 2.3][66]
+> ![ouput 2.4][67]
 >
 > 📚
 > </details>
@@ -107,7 +116,14 @@
 > 📚
 >
 >
-> ![][4]
+> ![test script][4]
+>
+> ![ouput 3.1][68]
+> ![ouput 3.2][69]
+> ![ouput 3.3][70]
+> ![ouput 3.4][71]
+> ![ouput 3.5][72]
+> ![ouput 3.6][73]
 >
 > 📚
 > </details>
@@ -118,7 +134,14 @@
 > 📚
 >
 >
-> ![][5]
+> ![test script][5]
+>
+> ![ouput 4.1][74]
+> ![ouput 4.2][75]
+> ![ouput 4.3][76]
+> ![ouput 4.4][77]
+> ![ouput 4.5][78]
+> ![ouput 4.6][79]
 >
 > 📚
 > </details>
@@ -129,7 +152,16 @@
 > 📚
 >
 >
-> ![][6]
+> ![test script][6]
+>
+> ![ouput 5.1][80]
+> ![ouput 5.2][81]
+> ![ouput 5.3][82]
+> ![ouput 5.4][83]
+> ![ouput 5.5][84]
+> ![ouput 5.6][85]
+> ![ouput 5.7][86]
+> ![ouput 5.8][87]
 >
 > 📚
 > </details>
@@ -140,7 +172,15 @@
 > 📚
 >
 >
-> ![][7]
+> ![test script][7]
+>
+> ![ouput 6.1][88]
+> ![ouput 6.2][89]
+> ![ouput 6.3][90]
+> ![ouput 6.4][91]
+> ![ouput 6.5][92]
+> ![ouput 6.6][93]
+> ![ouput 6.7][94]
 >
 > 📚
 > </details>
@@ -823,7 +863,7 @@ this repository.
 </p>
 
 ------------------------
-qoolixiloop, 9. Dec. 2018  
+qoolixiloop, 10. Dec. 2018  
 
 
 
@@ -853,6 +893,42 @@ qoolixiloop, 9. Dec. 2018
 [53]: #-the-sed-wrapper-and-the-test-script-in-text-form
 [54]: #-links
 [55]: #-about-me
+
+[60]: pictures/1.1.png
+[61]: pictures/1.2.png
+[62]: pictures/1.3.png
+[63]: pictures/1.4.png
+[64]: pictures/2.1.png
+[65]: pictures/2.2.png
+[66]: pictures/2.3.png
+[67]: pictures/2.4.png
+[68]: pictures/3.1.png
+[69]: pictures/3.2.png
+[70]: pictures/3.3.png
+[71]: pictures/3.4.png
+[72]: pictures/3.5.png
+[73]: pictures/3.6.png
+[74]: pictures/4.1.png
+[75]: pictures/4.2.png
+[76]: pictures/4.3.png
+[77]: pictures/4.4.png
+[78]: pictures/4.5.png
+[79]: pictures/4.6.png
+[80]: pictures/5.1.png
+[81]: pictures/5.2.png
+[82]: pictures/5.3.png
+[83]: pictures/5.4.png
+[84]: pictures/5.5.png
+[85]: pictures/5.6.png
+[86]: pictures/5.7.png
+[87]: pictures/5.8.png
+[88]: pictures/6.1.png
+[89]: pictures/6.2.png
+[90]: pictures/6.3.png
+[91]: pictures/6.4.png
+[92]: pictures/6.5.png
+[93]: pictures/6.6.png
+[94]: pictures/6.7.png
 
 [//]: # (github.com links of 'Code: README.md' and 'Wiki: Home.md')
 
