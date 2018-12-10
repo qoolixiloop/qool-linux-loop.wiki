@@ -47,7 +47,7 @@
 > </details>
 >
 > ### B) The SED Wrapper Test Script
-> As you will see, I cut the script into seven pieces and placed them into separate subsecions. The first subsection shows the used input file, as well as the part of the test script, in which I call the test cases. The subsequent subsections cover one important SED command each.
+> As you will see, I cut the script into seven pieces and placed them into separate subsecions. The first subsection shows the used input file, as well as the part of the test script, in which I call the test cases. The subsequent subsections cover one important SED command each.  
 >
 > <details>
 > <summary>📖  please click to open the test script </summary>
@@ -60,7 +60,7 @@
 >
 > Below is the input test file, to which all of the following test cases are applied.  
 >
-> file_r.md  
+> **file_r.md**  
 > 1 text1 pattern1 text2 search1 text3  
 > 2 text1 pattern1 text2 search1 text3  
 > 3 text1 pattern1 text2 search2 text3  
@@ -71,7 +71,7 @@
 > 8 text1 pattern2 text2 search2 text3  
 > 9 text1 pattern3 text2 search3 text3  
 >
-> And this is the first part of the test script, in which I can turn on and off the 35 test cases.
+> And this is the first part of the test script, in which I can turn on and off the 35 test cases.  
 >
 > ![test script][1]
 >
@@ -87,7 +87,7 @@
 >
 > ![test script][2]
 >
-> Each image shows on the left side the input arguments in red, as well as the SED script and the final SED commmand line input. On the right side is shown, what the command `$ diff file_before_change file_after_change` generated. In green are the added lines, in red the removed lines and in blue the context, i.e. the lines, that have not changed. If you would like to compare with the original input, you can find the input file in the subsection [B.1) Choose a Test][].  
+> Each image shows on the left side the input arguments in red, as well as the SED script and the final SED commmand line input. On the right side is shown, what the command `$ diff file_before_change file_after_change` generated. In green are the added lines, in red the removed lines and in blue the context, i.e. the lines, that have not changed. If you would like to compare with the original input, you can find the input file in the subsection [B.1) Choose a Test][56].  
 >
 > ![ouput 1.1][60]
 > ![ouput 1.2][61]
@@ -106,7 +106,7 @@
 >
 > ![test script][3]
 >
-> Each image shows on the left side the input arguments in red, as well as the SED script and the final SED commmand line input. On the right side is shown, what the command `$ diff file_before_change file_after_change` generated. In green are the added lines, in red the removed lines and in blue the context, i.e. the lines, that have not changed. If you would like to compare with the original input, you can find the input file in the subsection [B.1) Choose a Test][].  
+> Each image shows on the left side the input arguments in red, as well as the SED script and the final SED commmand line input. On the right side is shown, what the command `$ diff file_before_change file_after_change` generated. In green are the added lines, in red the removed lines and in blue the context, i.e. the lines, that have not changed. If you would like to compare with the original input, you can find the input file in the subsection [B.1) Choose a Test][56].  
 >
 > ![ouput 2.1][64]
 > ![ouput 2.2][65]
@@ -126,7 +126,7 @@
 >
 > ![test script][4]
 >
-> Each image shows on the left side the input arguments in red, as well as the SED script and the final SED commmand line input. On the right side is shown, what the command `$ diff file_before_change file_after_change` generated. In green are the added lines, in red the removed lines and in blue the context, i.e. the lines, that have not changed. If you would like to compare with the original input, you can find the input file in the subsection [B.1) Choose a Test][].  
+> Each image shows on the left side the input arguments in red, as well as the SED script and the final SED commmand line input. On the right side is shown, what the command `$ diff file_before_change file_after_change` generated. In green are the added lines, in red the removed lines and in blue the context, i.e. the lines, that have not changed. If you would like to compare with the original input, you can find the input file in the subsection [B.1) Choose a Test][56].  
 >
 > ![ouput 3.1][68]
 > ![ouput 3.2][69]
@@ -148,9 +148,8 @@
 >
 > ![test script][5]
 >
-> Each image shows on the left side the input arguments in red, as well as the SED script and the final SED commmand line input. On the right side is shown, what the command `$ diff file_before_change file_after_change` generated. In green are the added lines, in red the removed lines and in blue the context, i.e. the lines, that have not changed. If you would like to compare with the original input, you can find the input file in the subsection [B.1) Choose a Test][]. As you can see, the command line option `-n` makes, that all lines of working buffer are erased without printing them. The print command prints only those lines, which match the so called address, which is either the line number range, the Regex range or the Regex.  
+> Each image shows on the left side the input arguments in red, as well as the SED script and the final SED commmand line input. On the right side is shown, what the command `$ diff file_before_change file_after_change` generated. In green are the added lines, in red the removed lines and in blue the context, i.e. the lines, that have not changed. If you would like to compare with the original input, you can find the input file in the subsection [B.1) Choose a Test][56]. As you can see, the command line option `-n` makes, that all lines of working buffer are erased without printing them. The print command prints only those lines, which match the so called address, which is either the line number range, the Regex range or the Regex.  
 >
- 
 >
 > ![ouput 4.1][74]
 > ![ouput 4.2][75]
@@ -172,7 +171,7 @@
 >
 > ![test script][6]
 >
-> Each image shows on the left side the input arguments in red, as well as the SED script and the final SED commmand line input. On the right side is shown, what the command `$ diff file_before_change file_after_change` generated. In green are the added lines, in red the removed lines and in blue the context, i.e. the lines, that have not changed. If you would like to compare with the original input, you can find the input file in the subsection [B.1) Choose a Test][]. As you can see, the command line option `-n` makes, that all lines of working buffer are erased without printing them. The print command prints only those lines, which match the so called address, which is either the line number range, the Regex range or the Regex.  
+> Each image shows on the left side the input arguments in red, as well as the SED script and the final SED commmand line input. On the right side is shown, what the command `$ diff file_before_change file_after_change` generated. In green are the added lines, in red the removed lines and in blue the context, i.e. the lines, that have not changed. If you would like to compare with the original input, you can find the input file in the subsection [B.1) Choose a Test][56]. As you can see, the command line option `-n` makes, that all lines of working buffer are erased without printing them. The print command prints only those lines, which match the so called address, which is either the line number range, the Regex range or the Regex.  
 >
 > ![ouput 5.1][80]
 > ![ouput 5.2][81]
@@ -196,7 +195,7 @@
 >
 > ![test script][7]
 >
-> Each image shows on the left side the input arguments in red, as well as the SED script and the final SED commmand line input. On the right side is shown, what the command `$ diff file_before_change file_after_change` generated. In green are the added lines, in red the removed lines and in blue the context, i.e. the lines, that have not changed. If you would like to compare with the original input, you can find the input file in the subsection [B.1) Choose a Test][].  
+> Each image shows on the left side the input arguments in red, as well as the SED script and the final SED commmand line input. On the right side is shown, what the command `$ diff file_before_change file_after_change` generated. In green are the added lines, in red the removed lines and in blue the context, i.e. the lines, that have not changed. If you would like to compare with the original input, you can find the input file in the subsection [B.1) Choose a Test][56].  
 >
 > ![ouput 6.1][88]
 > ![ouput 6.2][89]
@@ -236,7 +235,7 @@
 > <summary>📖  please click to open the content </summary>
 > 📚
 >
-> The separator can be changed for the substitute command. As you could see in the subsection [B7) Call Tests for the Substitute Command][] the separator for the Regex address range or Regex address can be different from the separator of the `substitute` command.
+> The separator can be changed for the substitute command. As you could see in the subsection [B7) Call Tests for the Substitute Command][57] the separator for the Regex address range or Regex address can be different from the separator of the `substitute` command.  
 >
 > ![separator][22]
 >
@@ -315,7 +314,7 @@
 > 📚
 >
 >
-> ![][29]
+> ![run sed][29]
 >
 > 📚
 > </details>
@@ -326,7 +325,7 @@
 >
 > That's it! We already reached the end of one of the most informative and comprehensive free tutorials about SED and Bash, that can be found on the internet. After a short break, you probably also want to have a look at the [link section][54] below or even visit one of my other repositories. You can find all the links on the [Home page][402] of this Wiki repository. If you would like to make a donation you can go to the [About Me][55] section or click the Donate Paypal-button.  
 >
-> Thank you very much for reading this tutorial. I hope you enjoyed it!
+> Thank you very much for reading this tutorial. I hope you enjoyed it!  
 >
 > 📚
 > </details>
@@ -919,6 +918,8 @@ qoolixiloop, 10. Dec. 2018
 [53]: #-the-sed-wrapper-and-the-test-script-in-text-form
 [54]: #-links
 [55]: #-about-me
+[56]: #b1-choose-a-test
+[57]: #b7-call-test-for-substitute-command
 
 [60]: pictures/1.1.png
 [61]: pictures/1.2.png
