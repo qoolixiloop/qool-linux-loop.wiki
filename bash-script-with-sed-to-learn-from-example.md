@@ -323,8 +323,8 @@
 > 📚
 > </details>
 >  
->  
-> That's it! We already reached the end of one of the most informative and comprehensive free tutorials about SED and Bash, that can be found on the internet. After a short break, you probably also want to have a look at the [link section][54] below or even visit one of my other repositories. You can find all the links on the [Home page][402] of this Wiki repository. If you would like to make a donation you can go to the [About Me][55] section or click the Donate Paypal-button.  
+> <br/> 
+> That's it! We already reached the end of one of the most informative and comprehensive free tutorials about SED and Bash, that can be found on the internet. After a short break, you probably also want to have a look at the [link section][54] below or even visit one of my other repositories. You can find all the links on the [Home page][402] of this Wiki repository. If you would like to make a donation you can go to the [About Me][55] section or click the Paypal Donate-button.  
 >
 > Thank you very much for reading this tutorial. I hope you enjoyed it!  
 >
