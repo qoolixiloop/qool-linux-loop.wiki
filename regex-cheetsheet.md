@@ -347,6 +347,7 @@ qoolixiloop, 4. Dec. 2018
 [906]: https://github.com/qoolixiloop/qool-linux-loop/wiki/bash-script-with-grep-to-learn-from-example
 [907]: https://github.com/qoolixiloop/qool-linux-loop/wiki/cut-in-a-nutshell
 [908]: https://github.com/qoolixiloop/qool-linux-loop/wiki/regex-cheetsheet
+[909]: https://github.com/qoolixiloop/qool-linux-loop/wiki/Unicode-code-points-vs-UTF-8-encoding
 [1003]: https://github.com/qoolixiloop/qool-markdown-loop/wiki/browser-navigation-with-grip-running
 [1004]: https://github.com/qoolixiloop/qool-markdown-loop/wiki/add-paypal-button
 [1005]: https://github.com/qoolixiloop/qool-markdown-loop/wiki/add-images
